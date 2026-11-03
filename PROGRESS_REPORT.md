@@ -3,14 +3,22 @@
 **Project:** Viral Sample Pool Design and Deconvolution
 **Students:** Trilok Padhi (Panther ID: 02716700); Mark Grinshpon (Panther ID: TBD)
 **Course:** Approximation Algorithms
-**Date:** October 26, 2026
+**Updated:** November 3, 2026
 
-## Project objective and current progress
+## Motivation and project objective
 
 My goal is to implement the computational methods in *Pooling Strategy for Massive
 Viral Sequencing* and evaluate sample recovery using public HCV HVR1 sequences.
 The problem is to design overlapping pools that identify individual specimens,
 then assign the sequences observed in those pools back to their source specimens.
+
+Sequencing each specimen separately requires individual handling and library
+preparation. Overlapping pools can reduce the number of separately processed
+mixtures while encoding specimen identity in pool membership. However, mixing
+heterogeneous populations makes recovery harder and may obscure minority variants.
+The practical motivation is to study this tradeoff between pool count and correct
+sequence assignment. Pool count is a proxy for processing effort, not a measured
+laboratory cost in this project.
 
 I have implemented the compatibility graph, Greedy Pool Design Algorithm (GPDA),
 tabu-search clique-cut selection, kGEM clustering, and generalized pool
@@ -19,7 +27,60 @@ using eight public specimens. The implementation is a chapter-based reproduction
 with documented interpretations of the printed pseudocode, rather than a claim
 of exact reproduction of the published experiments.
 
-## Methodology: public HCV dataset
+## Model
+
+Let $V$ be the set of $n$ specimens, and let $G=(V,E_G)$ be an undirected
+compatibility graph. An edge means that the corresponding specimens may share a
+pool. A pool is a nonempty clique of $G$ with at most $T$ vertices. A collection
+of pools encodes each specimen by its binary membership signature.
+
+Each specimen is represented by a distribution over aligned haplotypes. Independent
+observations are sampled from that distribution for each pool containing the
+specimen. Pool memberships are known during deconvolution, while observation-source
+labels are hidden. For clustering, the model assumes conditional independence of
+alignment columns given a centroid, with a five-symbol alphabet consisting of the
+four DNA bases and a deletion symbol.
+
+For the present public-data experiment, $G$ is complete, $n=8$, and $T=4$. Source
+frequency estimates define the sampling distributions. Equal per-specimen sampling
+depth and the absence of additional sequencing errors are experimental assumptions,
+not properties established for laboratory pooling.
+
+## Problem formulation
+
+The **Viral Sample Pool Design (VSPD)** problem takes a compatibility graph $G$
+and capacity $T$ as input. It seeks a family of pools
+$\mathcal{P}=\{P_1,\ldots,P_m\}$ minimizing
+
+$$
+\min_{\mathcal{P}} m
+$$
+
+subject to
+
+$$
+\bigcup_{i=1}^{m}P_i=V,\qquad 1\leq |P_i|\leq T\quad \text{for all }i,
+$$
+
+$$
+G[P_i]\text{ is complete for all }i,
+$$
+
+$$
+\forall u\ne v\in V,\quad \exists i:\ |P_i\cap\{u,v\}|=1.
+$$
+
+The last constraint requires distinct specimen signatures. The coverage constraint
+also prevents an all-zero signature. VSPD is NP-hard, so the implementation uses
+heuristics and does not claim an approximation ratio for the full pipeline.
+
+The downstream deconvolution task takes the known pool design and pooled aligned
+observations and produces a set of observations for each specimen. Ground-truth
+source labels are unavailable to the algorithm. Recovery quality is assessed
+against labels retained only by the experiment simulator. This downstream task is
+evaluated empirically rather than solved as a proven global optimization problem.
+
+## Instances and methodology: public HCV dataset
 
 ### Data source and specimen selection
 
@@ -72,7 +133,7 @@ model was used. Ground-truth source labels were withheld from clustering and use
 only to evaluate assignments. Independent observations retain distinct identifiers,
 even if their nucleotide strings are identical.
 
-## Algorithm
+## Algorithms
 
 ### Pool design with GPDA and tabu search
 
@@ -157,7 +218,61 @@ remain. Replacing both operands is an explicit interpretation of the chapter's
 queue pseudocode. Increasing W is triggered only by an empty recovered specimen;
 a nonempty but incorrect result does not trigger another attempt.
 
-## Results on the public HCV dataset
+## Metrics for output quality
+
+Let $N$ denote all input observations, $A$ the total number of predicted
+observation--specimen assignment entries, and $C$ the number of correct entries.
+For specimen $j$, let $N_j$ be its true observation count and $C_j$ the count of its
+observations recovered under the correct specimen label.
+
+- **Assignment accuracy:** $C/A$, with zero used if no assignments are produced.
+- **Read recall:** the number of distinct observation IDs recovered under their true label divided by $N$.
+- **Macro specimen recall:** $\frac{1}{n}\sum_{j=1}^{n} C_j/N_j$, giving each specimen equal weight.
+- **Recall excluding singleton specimens:** correctly recovered observations from specimens without a singleton pool divided by all input observations from those specimens. This avoids crediting straightforward singleton recovery as separation of mixed populations.
+- **Pool-to-specimen ratio:** $m/n$; the corresponding pool-count reduction is $1-m/n$. Neither measure directly estimates monetary savings.
+- **Failure diagnostics:** unassigned observation count, observations assigned to multiple specimens, empty recovered specimens, and kGEM convergence flags.
+
+In the saved public-data runs, every observation received exactly one label, so
+$A=N$, assignment accuracy equals read recall, and both unassigned and ambiguous
+counts are zero. Correctness is still far from perfect.
+
+## Implementation details
+
+The implementation uses Python 3.10 or later; the saved verification run used
+Python 3.13.3. Core execution uses the standard library. MAFFT 7.526 is required
+only to regenerate the committed public-data alignment.
+
+| Module | Responsibility |
+|---|---|
+| `design.py` | Compatibility graphs, GPDA, tabu clique cuts, exact small-instance oracle, and design validation |
+| `sequence.py` | FASTA processing, kGEM, generalized intersections, and queue-based deconvolution |
+| `public_data.py` | Source retrieval, checksums, frequency parsing, and alignment preparation |
+| `benchmark.py` | Sampling, per-specimen metrics, confusion matrices, and convergence diagnostics |
+
+Tabu search starts with tenure 1, permits up to 10,000 iterations per orientation,
+and retries zero-cut results with increasing tenure up to four attempts. A
+singleton fallback ensures greedy progress. kGEM uses epsilon=0.01, a squared
+mixture-change tolerance of $10^{-9}$, at most 500 inner iterations and 100 outer
+iterations, plus centroid-cycle detection. Deterministic tie-breaking and saved
+sampling seeds support repeatability. These are implementation settings, not
+empirically optimized values.
+
+The code includes documented interpretations of the chapter: nonpositive-gain
+handling in tabu search, queue replacement of both operands, convergence-condition
+repairs, and bounded retries. The printed unweighted consensus update over distinct
+strings is retained. These details can affect performance and distinguish this
+implementation from a literal execution of the pseudocode.
+
+For an offline public-data integrity and pipeline check, run from the repository root:
+
+```sh
+python3 -m unittest discover -s tests -p test_public_benchmark.py -v
+```
+
+The full saved evaluation settings, per-seed results, confusion matrices, and
+clustering diagnostics are included in `results/public_hcv/report-results.json`.
+
+## Results and comparison on the public HCV dataset
 
 Accuracy is the number of correct assignment entries divided by all assignment
 entries. Read recall is the number of correctly recovered observation IDs divided
@@ -212,7 +327,7 @@ additional measure of performance on pooled specimens. Specimen 80 remains poorl
 recovered despite a nonempty output, showing why the empty-sample retry rule is
 not sufficient to detect failure.
 
-### Sensitivity to W
+### Comparison of clustering settings
 
 I also used seed 91 with retries disabled to examine fixed W values:
 
@@ -221,6 +336,12 @@ I also used seed 91 with retries disabled to examine fixed W values:
 | 1 | 499 / 1,040 | 47.98% | 80, 157 |
 | 2 | 710 / 1,040 | 68.27% | 80 |
 | 3 | 746 / 1,040 | 71.73% | None |
+
+This is a comparison of parameter settings within the same algorithm, not a
+comparison against a different clustering method. A design-only reference is
+individual processing: eight singleton pools would satisfy the separation
+constraints, whereas the computed design uses four pools, giving $m/n=0.5$.
+No separate individual-processing experiment or laboratory cost comparison was run.
 
 The results depend on W, but these three runs do not establish that increasing W
 always improves recovery. They are a sensitivity analysis on one sampling replicate,

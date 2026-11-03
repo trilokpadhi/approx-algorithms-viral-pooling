@@ -13,7 +13,7 @@ BibTeX run, shell escape, or data downloads are needed.
 - `main.tex`: title, packages, and main document.
 - `content.tex`: editable report text, tables, and references.
 - `neurips_2025.sty`: unmodified official style file.
-- `progress-report.pdf`: compiled, visually checked five-page report.
+- `progress-report.pdf`: compiled, visually checked seven-page report.
 
 The ZIP contains the three source files and this README. The report focuses on the public HCV dataset, including the methodology,
 algorithm, specimen-level results, limitations, and planned work. It retains
@@ -32,3 +32,12 @@ latexmk -pdf main.tex
 The style was obtained from the [official NeurIPS 2025 style archive](https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip),
 linked from the [conference formatting instructions](https://neurips.cc/Conferences/2025/CallForPapers).
 The original style-file notices are preserved.
+
+## Project-document checklist
+
+The title and participants appear on the first page. Dedicated sections cover
+motivation, model, problem formulation, instances and methodology, algorithms,
+output-quality metrics, implementation details, and results with comparison.
+The comparison is between W settings on public HCV data; it is not a comparison
+against an independently implemented baseline. Mark Grinshpon's Panther ID
+remains TBD.
