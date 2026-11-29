@@ -249,3 +249,23 @@ has emission likelihood 0.96^6; a one-mismatch read has 0.96^5*0.01. Posterior
 membership also multiplies these values by the current mixture weights and
 normalizes across centroids. kGEM alternates mixture fitting and consensus
 updates, then assigns each observation to its highest-posterior cluster.
+
+## Algorithms-focused course extension
+
+The main course presentation now studies a graph-free Test Cover / Set Cover
+extension, with exact greedy candidate selection and a harmonic approximation
+bound for its stated candidate family. The original chapter implementation is
+retained as a comparison. The extension omits biological compatibility constraints.
+It does not claim the chapter heuristic has this approximation guarantee.
+
+```sh
+python3 -m viral_pooling.design_comparison
+python3 -m unittest discover -s tests -v
+```
+
+See [proof, model scope and measured comparison](results/algorithm_comparison/README.md).
+The [14-slide main talk](presentation/viral-pooling-talk.pdf) has three backup slides.
+[Overleaf ZIP](presentation/viral-pooling-talk-overleaf.zip) and
+[presenter notes](presentation/TALK_NOTES.md) are included. Earlier presentation
+files remain the original pipeline overview, while `presentation/talk.tex` is
+the algorithms-focused talk.
