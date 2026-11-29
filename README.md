@@ -13,6 +13,20 @@ steps is available in [PROGRESS_REPORT.md](PROGRESS_REPORT.md). The
 [Overleaf-ready LaTeX project](report/README.md) and [compiled PDF](report/progress-report.pdf)
 are also included.
 
+## Presentation and 300-record experiment
+
+The [presentation](presentation/README.md) includes a Beamer LaTeX source, a PDF,
+and speaker notes explaining both initial graphs and the chapter's algorithms.
+It uses a newly evaluated subset of **300 public HCV sequence records from eight
+specimens**, with 71.77% mean assignment accuracy over five sampling seeds.
+The professor's intended unit for “300 samples” remains unconfirmed; these are
+not 300 patient specimens. The existing report below retains the earlier
+338-record experiment. See the [300-record dataset notes](data/public_hcv_300/README.md).
+
+```sh
+python3 -m viral_pooling.limited_public
+```
+
 ## Public HCV comparison
 
 The public-data benchmark uses 338 reconstructed HCV HVR1 haplotypes from eight

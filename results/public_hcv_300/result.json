@@ -1,0 +1,2542 @@
+{
+  "limit_interpretation": "300 sequence records from 8 specimens; professor unit remains unconfirmed",
+  "statistics": {
+    "samples": 8,
+    "haplotype_records": 300,
+    "distinct_strings": 296,
+    "aligned_length": 180,
+    "haplotypes_per_sample": [
+      14,
+      62,
+      31,
+      21,
+      18,
+      5,
+      48,
+      101
+    ],
+    "distinct_strings_shared_between_samples": 1,
+    "mean_within_sample_hamming": 15.283972709987697,
+    "max_within_sample_hamming": 43
+  },
+  "protocol": {
+    "depth_per_specimen_per_pool": 80,
+    "T": 4,
+    "initial_w": 2,
+    "max_w": 4,
+    "compatibility": "Complete graph assumed; no measured titers or epidemiological exclusions",
+    "selection_seed": 300,
+    "sampling_seeds": [
+      91,
+      92,
+      93,
+      94,
+      95
+    ]
+  },
+  "trials": [
+    {
+      "seed": 91,
+      "depth_per_sample_per_pool": 80,
+      "requested_w": 2,
+      "pool_memberships": [
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "pool_to_sample_ratio": 0.5,
+      "observations": 1040,
+      "assigned_observations": 1040,
+      "assignment_entries": 1040,
+      "correct_assignments": 753,
+      "accuracy": 0.7240384615384615,
+      "recall": 0.7240384615384615,
+      "singleton_samples": [
+        7
+      ],
+      "non_singleton_sample_recall": 0.7010416666666667,
+      "unassigned": 0,
+      "ambiguous": 0,
+      "macro_sample_recall": 0.73828125,
+      "deconvolution_seconds": 2.8172551663592458,
+      "deconvolution": {
+        "w": 4,
+        "empty_samples": [],
+        "operations": 4,
+        "clustering_trace": [
+          {
+            "w": 2,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 10,
+            "effective_k": 10,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 8,
+            "effective_k": 8,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 6,
+            "effective_k": 6,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 18,
+            "effective_k": 18,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 15,
+            "effective_k": 15,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 9,
+            "effective_k": 9,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 24,
+            "effective_k": 24,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 20,
+            "effective_k": 20,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 16,
+            "effective_k": 16,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          }
+        ]
+      },
+      "design_trace": [
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 16,
+          "remaining": 12
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 8,
+          "remaining": 4
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 4,
+          "remaining": 0
+        }
+      ],
+      "per_sample": [
+        {
+          "sample": 0,
+          "source_sample": "53",
+          "true_observations": 240,
+          "assigned_observations": 502,
+          "correct": 240,
+          "precision": 0.47808764940239046,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 1,
+          "source_sample": "80",
+          "true_observations": 160,
+          "assigned_observations": 8,
+          "correct": 8,
+          "precision": 1.0,
+          "recall": 0.05,
+          "observed_true_haplotypes": 32,
+          "correctly_recovered_observed_haplotypes": 4
+        },
+        {
+          "sample": 2,
+          "source_sample": "142",
+          "true_observations": 160,
+          "assigned_observations": 91,
+          "correct": 73,
+          "precision": 0.8021978021978022,
+          "recall": 0.45625,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 12
+        },
+        {
+          "sample": 3,
+          "source_sample": "153",
+          "true_observations": 80,
+          "assigned_observations": 85,
+          "correct": 80,
+          "precision": 0.9411764705882353,
+          "recall": 1.0,
+          "observed_true_haplotypes": 11,
+          "correctly_recovered_observed_haplotypes": 11
+        },
+        {
+          "sample": 4,
+          "source_sample": "157",
+          "true_observations": 160,
+          "assigned_observations": 160,
+          "correct": 160,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 16,
+          "correctly_recovered_observed_haplotypes": 16
+        },
+        {
+          "sample": 5,
+          "source_sample": "165",
+          "true_observations": 80,
+          "assigned_observations": 52,
+          "correct": 50,
+          "precision": 0.9615384615384616,
+          "recall": 0.625,
+          "observed_true_haplotypes": 5,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 6,
+          "source_sample": "200",
+          "true_observations": 80,
+          "assigned_observations": 62,
+          "correct": 62,
+          "precision": 1.0,
+          "recall": 0.775,
+          "observed_true_haplotypes": 26,
+          "correctly_recovered_observed_haplotypes": 21
+        },
+        {
+          "sample": 7,
+          "source_sample": "201",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 25
+        }
+      ],
+      "confusion_matrix_true_rows_predicted_columns": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          146,
+          8,
+          0,
+          4,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          86,
+          0,
+          73,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          160,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          62,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 92,
+      "depth_per_sample_per_pool": 80,
+      "requested_w": 2,
+      "pool_memberships": [
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "pool_to_sample_ratio": 0.5,
+      "observations": 1040,
+      "assigned_observations": 1040,
+      "assignment_entries": 1040,
+      "correct_assignments": 761,
+      "accuracy": 0.7317307692307692,
+      "recall": 0.7317307692307692,
+      "singleton_samples": [
+        7
+      ],
+      "non_singleton_sample_recall": 0.709375,
+      "unassigned": 0,
+      "ambiguous": 0,
+      "macro_sample_recall": 0.7453125,
+      "deconvolution_seconds": 1.759619208984077,
+      "deconvolution": {
+        "w": 4,
+        "empty_samples": [],
+        "operations": 4,
+        "clustering_trace": [
+          {
+            "w": 2,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 10,
+            "effective_k": 10,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 8,
+            "effective_k": 8,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 6,
+            "effective_k": 6,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 18,
+            "effective_k": 18,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 15,
+            "effective_k": 15,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 9,
+            "effective_k": 9,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 24,
+            "effective_k": 24,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 20,
+            "effective_k": 20,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 16,
+            "effective_k": 16,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          }
+        ]
+      },
+      "design_trace": [
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 16,
+          "remaining": 12
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 8,
+          "remaining": 4
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 4,
+          "remaining": 0
+        }
+      ],
+      "per_sample": [
+        {
+          "sample": 0,
+          "source_sample": "53",
+          "true_observations": 240,
+          "assigned_observations": 494,
+          "correct": 240,
+          "precision": 0.48582995951417,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 1,
+          "source_sample": "80",
+          "true_observations": 160,
+          "assigned_observations": 8,
+          "correct": 8,
+          "precision": 1.0,
+          "recall": 0.05,
+          "observed_true_haplotypes": 37,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 2,
+          "source_sample": "142",
+          "true_observations": 160,
+          "assigned_observations": 99,
+          "correct": 80,
+          "precision": 0.8080808080808081,
+          "recall": 0.5,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 13
+        },
+        {
+          "sample": 3,
+          "source_sample": "153",
+          "true_observations": 80,
+          "assigned_observations": 84,
+          "correct": 80,
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "observed_true_haplotypes": 13,
+          "correctly_recovered_observed_haplotypes": 13
+        },
+        {
+          "sample": 4,
+          "source_sample": "157",
+          "true_observations": 160,
+          "assigned_observations": 160,
+          "correct": 160,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 5,
+          "source_sample": "165",
+          "true_observations": 80,
+          "assigned_observations": 54,
+          "correct": 52,
+          "precision": 0.9629629629629629,
+          "recall": 0.65,
+          "observed_true_haplotypes": 5,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 6,
+          "source_sample": "200",
+          "true_observations": 80,
+          "assigned_observations": 61,
+          "correct": 61,
+          "precision": 1.0,
+          "recall": 0.7625,
+          "observed_true_haplotypes": 23,
+          "correctly_recovered_observed_haplotypes": 18
+        },
+        {
+          "sample": 7,
+          "source_sample": "201",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 30,
+          "correctly_recovered_observed_haplotypes": 30
+        }
+      ],
+      "confusion_matrix_true_rows_predicted_columns": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          148,
+          8,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          78,
+          0,
+          80,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          160,
+          0,
+          0,
+          0
+        ],
+        [
+          28,
+          0,
+          0,
+          0,
+          0,
+          52,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          19,
+          0,
+          0,
+          0,
+          61,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 93,
+      "depth_per_sample_per_pool": 80,
+      "requested_w": 2,
+      "pool_memberships": [
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "pool_to_sample_ratio": 0.5,
+      "observations": 1040,
+      "assigned_observations": 1040,
+      "assignment_entries": 1040,
+      "correct_assignments": 736,
+      "accuracy": 0.7076923076923077,
+      "recall": 0.7076923076923077,
+      "singleton_samples": [
+        7
+      ],
+      "non_singleton_sample_recall": 0.6833333333333333,
+      "unassigned": 0,
+      "ambiguous": 0,
+      "macro_sample_recall": 0.71171875,
+      "deconvolution_seconds": 1.2379074171185493,
+      "deconvolution": {
+        "w": 3,
+        "empty_samples": [],
+        "operations": 4,
+        "clustering_trace": [
+          {
+            "w": 2,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 10,
+            "effective_k": 10,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 8,
+            "effective_k": 8,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 6,
+            "effective_k": 6,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 18,
+            "effective_k": 18,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 15,
+            "effective_k": 15,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 9,
+            "effective_k": 9,
+            "converged": true,
+            "inner_converged": true
+          }
+        ]
+      },
+      "design_trace": [
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 16,
+          "remaining": 12
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 8,
+          "remaining": 4
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 4,
+          "remaining": 0
+        }
+      ],
+      "per_sample": [
+        {
+          "sample": 0,
+          "source_sample": "53",
+          "true_observations": 240,
+          "assigned_observations": 503,
+          "correct": 240,
+          "precision": 0.47713717693836977,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 1,
+          "source_sample": "80",
+          "true_observations": 160,
+          "assigned_observations": 11,
+          "correct": 10,
+          "precision": 0.9090909090909091,
+          "recall": 0.0625,
+          "observed_true_haplotypes": 33,
+          "correctly_recovered_observed_haplotypes": 7
+        },
+        {
+          "sample": 2,
+          "source_sample": "142",
+          "true_observations": 160,
+          "assigned_observations": 101,
+          "correct": 71,
+          "precision": 0.7029702970297029,
+          "recall": 0.44375,
+          "observed_true_haplotypes": 28,
+          "correctly_recovered_observed_haplotypes": 15
+        },
+        {
+          "sample": 3,
+          "source_sample": "153",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 12,
+          "correctly_recovered_observed_haplotypes": 12
+        },
+        {
+          "sample": 4,
+          "source_sample": "157",
+          "true_observations": 160,
+          "assigned_observations": 160,
+          "correct": 160,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 18,
+          "correctly_recovered_observed_haplotypes": 18
+        },
+        {
+          "sample": 5,
+          "source_sample": "165",
+          "true_observations": 80,
+          "assigned_observations": 51,
+          "correct": 45,
+          "precision": 0.8823529411764706,
+          "recall": 0.5625,
+          "observed_true_haplotypes": 5,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 6,
+          "source_sample": "200",
+          "true_observations": 80,
+          "assigned_observations": 54,
+          "correct": 50,
+          "precision": 0.9259259259259259,
+          "recall": 0.625,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 15
+        },
+        {
+          "sample": 7,
+          "source_sample": "201",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 27,
+          "correctly_recovered_observed_haplotypes": 27
+        }
+      ],
+      "confusion_matrix_true_rows_predicted_columns": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          144,
+          10,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          84,
+          1,
+          71,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          160,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          0,
+          0,
+          0,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 94,
+      "depth_per_sample_per_pool": 80,
+      "requested_w": 2,
+      "pool_memberships": [
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "pool_to_sample_ratio": 0.5,
+      "observations": 1040,
+      "assigned_observations": 1040,
+      "assignment_entries": 1040,
+      "correct_assignments": 744,
+      "accuracy": 0.7153846153846154,
+      "recall": 0.7153846153846154,
+      "singleton_samples": [
+        7
+      ],
+      "non_singleton_sample_recall": 0.6916666666666667,
+      "unassigned": 0,
+      "ambiguous": 0,
+      "macro_sample_recall": 0.72265625,
+      "deconvolution_seconds": 2.0431524999439716,
+      "deconvolution": {
+        "w": 4,
+        "empty_samples": [
+          1
+        ],
+        "operations": 4,
+        "clustering_trace": [
+          {
+            "w": 2,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 10,
+            "effective_k": 10,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 8,
+            "effective_k": 8,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 6,
+            "effective_k": 6,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 18,
+            "effective_k": 18,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 15,
+            "effective_k": 15,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 9,
+            "effective_k": 9,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 24,
+            "effective_k": 24,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 20,
+            "effective_k": 20,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 16,
+            "effective_k": 16,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          }
+        ]
+      },
+      "design_trace": [
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 16,
+          "remaining": 12
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 8,
+          "remaining": 4
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 4,
+          "remaining": 0
+        }
+      ],
+      "per_sample": [
+        {
+          "sample": 0,
+          "source_sample": "53",
+          "true_observations": 240,
+          "assigned_observations": 507,
+          "correct": 240,
+          "precision": 0.47337278106508873,
+          "recall": 1.0,
+          "observed_true_haplotypes": 12,
+          "correctly_recovered_observed_haplotypes": 12
+        },
+        {
+          "sample": 1,
+          "source_sample": "80",
+          "true_observations": 160,
+          "assigned_observations": 0,
+          "correct": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "observed_true_haplotypes": 35,
+          "correctly_recovered_observed_haplotypes": 0
+        },
+        {
+          "sample": 2,
+          "source_sample": "142",
+          "true_observations": 160,
+          "assigned_observations": 101,
+          "correct": 83,
+          "precision": 0.8217821782178217,
+          "recall": 0.51875,
+          "observed_true_haplotypes": 27,
+          "correctly_recovered_observed_haplotypes": 17
+        },
+        {
+          "sample": 3,
+          "source_sample": "153",
+          "true_observations": 80,
+          "assigned_observations": 82,
+          "correct": 80,
+          "precision": 0.975609756097561,
+          "recall": 1.0,
+          "observed_true_haplotypes": 15,
+          "correctly_recovered_observed_haplotypes": 15
+        },
+        {
+          "sample": 4,
+          "source_sample": "157",
+          "true_observations": 160,
+          "assigned_observations": 160,
+          "correct": 160,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 17,
+          "correctly_recovered_observed_haplotypes": 17
+        },
+        {
+          "sample": 5,
+          "source_sample": "165",
+          "true_observations": 80,
+          "assigned_observations": 48,
+          "correct": 39,
+          "precision": 0.8125,
+          "recall": 0.4875,
+          "observed_true_haplotypes": 5,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 6,
+          "source_sample": "200",
+          "true_observations": 80,
+          "assigned_observations": 62,
+          "correct": 62,
+          "precision": 1.0,
+          "recall": 0.775,
+          "observed_true_haplotypes": 27,
+          "correctly_recovered_observed_haplotypes": 21
+        },
+        {
+          "sample": 7,
+          "source_sample": "201",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 26,
+          "correctly_recovered_observed_haplotypes": 26
+        }
+      ],
+      "confusion_matrix_true_rows_predicted_columns": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          149,
+          0,
+          0,
+          2,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          77,
+          0,
+          83,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          160,
+          0,
+          0,
+          0
+        ],
+        [
+          41,
+          0,
+          0,
+          0,
+          0,
+          39,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          62,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 95,
+      "depth_per_sample_per_pool": 80,
+      "requested_w": 2,
+      "pool_memberships": [
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "pool_to_sample_ratio": 0.5,
+      "observations": 1040,
+      "assigned_observations": 1040,
+      "assignment_entries": 1040,
+      "correct_assignments": 738,
+      "accuracy": 0.7096153846153846,
+      "recall": 0.7096153846153846,
+      "singleton_samples": [
+        7
+      ],
+      "non_singleton_sample_recall": 0.6854166666666667,
+      "unassigned": 0,
+      "ambiguous": 0,
+      "macro_sample_recall": 0.7203125,
+      "deconvolution_seconds": 1.8247028747573495,
+      "deconvolution": {
+        "w": 4,
+        "empty_samples": [],
+        "operations": 4,
+        "clustering_trace": [
+          {
+            "w": 2,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 10,
+            "effective_k": 10,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 8,
+            "effective_k": 8,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 6,
+            "effective_k": 6,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 18,
+            "effective_k": 18,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 15,
+            "effective_k": 15,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 9,
+            "effective_k": 9,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 24,
+            "effective_k": 24,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 20,
+            "effective_k": 20,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 16,
+            "effective_k": 16,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 4,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          }
+        ]
+      },
+      "design_trace": [
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 16,
+          "remaining": 12
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 8,
+          "remaining": 4
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 4,
+          "remaining": 0
+        }
+      ],
+      "per_sample": [
+        {
+          "sample": 0,
+          "source_sample": "53",
+          "true_observations": 240,
+          "assigned_observations": 515,
+          "correct": 240,
+          "precision": 0.46601941747572817,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 1,
+          "source_sample": "80",
+          "true_observations": 160,
+          "assigned_observations": 5,
+          "correct": 5,
+          "precision": 1.0,
+          "recall": 0.03125,
+          "observed_true_haplotypes": 30,
+          "correctly_recovered_observed_haplotypes": 4
+        },
+        {
+          "sample": 2,
+          "source_sample": "142",
+          "true_observations": 160,
+          "assigned_observations": 89,
+          "correct": 69,
+          "precision": 0.7752808988764045,
+          "recall": 0.43125,
+          "observed_true_haplotypes": 23,
+          "correctly_recovered_observed_haplotypes": 11
+        },
+        {
+          "sample": 3,
+          "source_sample": "153",
+          "true_observations": 80,
+          "assigned_observations": 83,
+          "correct": 80,
+          "precision": 0.963855421686747,
+          "recall": 1.0,
+          "observed_true_haplotypes": 12,
+          "correctly_recovered_observed_haplotypes": 12
+        },
+        {
+          "sample": 4,
+          "source_sample": "157",
+          "true_observations": 160,
+          "assigned_observations": 160,
+          "correct": 160,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 5,
+          "source_sample": "165",
+          "true_observations": 80,
+          "assigned_observations": 45,
+          "correct": 44,
+          "precision": 0.9777777777777777,
+          "recall": 0.55,
+          "observed_true_haplotypes": 5,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 6,
+          "source_sample": "200",
+          "true_observations": 80,
+          "assigned_observations": 63,
+          "correct": 60,
+          "precision": 0.9523809523809523,
+          "recall": 0.75,
+          "observed_true_haplotypes": 22,
+          "correctly_recovered_observed_haplotypes": 19
+        },
+        {
+          "sample": 7,
+          "source_sample": "201",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 35,
+          "correctly_recovered_observed_haplotypes": 35
+        }
+      ],
+      "confusion_matrix_true_rows_predicted_columns": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          151,
+          5,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          88,
+          0,
+          69,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          160,
+          0,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          0,
+          0,
+          0,
+          44,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          0,
+          0,
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ]
+    }
+  ],
+  "aggregate": {
+    "accuracy": {
+      "mean": 0.7176923076923077,
+      "min": 0.7076923076923077,
+      "max": 0.7317307692307692
+    },
+    "recall": {
+      "mean": 0.7176923076923077,
+      "min": 0.7076923076923077,
+      "max": 0.7317307692307692
+    },
+    "macro_sample_recall": {
+      "mean": 0.72765625,
+      "min": 0.71171875,
+      "max": 0.7453125
+    },
+    "non_singleton_sample_recall": {
+      "mean": 0.6941666666666667,
+      "min": 0.6833333333333333,
+      "max": 0.709375
+    },
+    "unassigned": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    },
+    "deconvolution_seconds": {
+      "mean": 1.9365274334326386,
+      "min": 1.2379074171185493,
+      "max": 2.8172551663592458
+    }
+  },
+  "fixed_w_sensitivity": [
+    {
+      "seed": 91,
+      "depth_per_sample_per_pool": 80,
+      "requested_w": 1,
+      "pool_memberships": [
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "pool_to_sample_ratio": 0.5,
+      "observations": 1040,
+      "assigned_observations": 1040,
+      "assignment_entries": 1040,
+      "correct_assignments": 521,
+      "accuracy": 0.5009615384615385,
+      "recall": 0.5009615384615385,
+      "singleton_samples": [
+        7
+      ],
+      "non_singleton_sample_recall": 0.459375,
+      "unassigned": 0,
+      "ambiguous": 0,
+      "macro_sample_recall": 0.52265625,
+      "deconvolution_seconds": 0.2432301677763462,
+      "deconvolution": {
+        "w": 1,
+        "empty_samples": [
+          1,
+          4
+        ],
+        "operations": 4,
+        "clustering_trace": [
+          {
+            "w": 1,
+            "requested_k": 6,
+            "effective_k": 6,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 1,
+            "requested_k": 5,
+            "effective_k": 5,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 1,
+            "requested_k": 4,
+            "effective_k": 4,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 1,
+            "requested_k": 3,
+            "effective_k": 3,
+            "converged": true,
+            "inner_converged": true
+          }
+        ]
+      },
+      "design_trace": [
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 16,
+          "remaining": 12
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 8,
+          "remaining": 4
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 4,
+          "remaining": 0
+        }
+      ],
+      "per_sample": [
+        {
+          "sample": 0,
+          "source_sample": "53",
+          "true_observations": 240,
+          "assigned_observations": 753,
+          "correct": 240,
+          "precision": 0.3187250996015936,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 1,
+          "source_sample": "80",
+          "true_observations": 160,
+          "assigned_observations": 0,
+          "correct": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "observed_true_haplotypes": 32,
+          "correctly_recovered_observed_haplotypes": 0
+        },
+        {
+          "sample": 2,
+          "source_sample": "142",
+          "true_observations": 160,
+          "assigned_observations": 53,
+          "correct": 53,
+          "precision": 1.0,
+          "recall": 0.33125,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 10
+        },
+        {
+          "sample": 3,
+          "source_sample": "153",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 11,
+          "correctly_recovered_observed_haplotypes": 11
+        },
+        {
+          "sample": 4,
+          "source_sample": "157",
+          "true_observations": 160,
+          "assigned_observations": 0,
+          "correct": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "observed_true_haplotypes": 16,
+          "correctly_recovered_observed_haplotypes": 0
+        },
+        {
+          "sample": 5,
+          "source_sample": "165",
+          "true_observations": 80,
+          "assigned_observations": 50,
+          "correct": 50,
+          "precision": 1.0,
+          "recall": 0.625,
+          "observed_true_haplotypes": 5,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 6,
+          "source_sample": "200",
+          "true_observations": 80,
+          "assigned_observations": 24,
+          "correct": 18,
+          "precision": 0.75,
+          "recall": 0.225,
+          "observed_true_haplotypes": 26,
+          "correctly_recovered_observed_haplotypes": 5
+        },
+        {
+          "sample": 7,
+          "source_sample": "201",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 25
+        }
+      ],
+      "confusion_matrix_true_rows_predicted_columns": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          160,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          101,
+          0,
+          53,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          160,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          62,
+          0,
+          0,
+          0,
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 91,
+      "depth_per_sample_per_pool": 80,
+      "requested_w": 2,
+      "pool_memberships": [
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "pool_to_sample_ratio": 0.5,
+      "observations": 1040,
+      "assigned_observations": 1040,
+      "assignment_entries": 1040,
+      "correct_assignments": 743,
+      "accuracy": 0.7144230769230769,
+      "recall": 0.7144230769230769,
+      "singleton_samples": [
+        7
+      ],
+      "non_singleton_sample_recall": 0.690625,
+      "unassigned": 0,
+      "ambiguous": 0,
+      "macro_sample_recall": 0.728125,
+      "deconvolution_seconds": 0.5948490407317877,
+      "deconvolution": {
+        "w": 2,
+        "empty_samples": [
+          1
+        ],
+        "operations": 4,
+        "clustering_trace": [
+          {
+            "w": 2,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 10,
+            "effective_k": 10,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 8,
+            "effective_k": 8,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 2,
+            "requested_k": 6,
+            "effective_k": 6,
+            "converged": true,
+            "inner_converged": true
+          }
+        ]
+      },
+      "design_trace": [
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 16,
+          "remaining": 12
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 8,
+          "remaining": 4
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 4,
+          "remaining": 0
+        }
+      ],
+      "per_sample": [
+        {
+          "sample": 0,
+          "source_sample": "53",
+          "true_observations": 240,
+          "assigned_observations": 516,
+          "correct": 240,
+          "precision": 0.46511627906976744,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 1,
+          "source_sample": "80",
+          "true_observations": 160,
+          "assigned_observations": 0,
+          "correct": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "observed_true_haplotypes": 32,
+          "correctly_recovered_observed_haplotypes": 0
+        },
+        {
+          "sample": 2,
+          "source_sample": "142",
+          "true_observations": 160,
+          "assigned_observations": 92,
+          "correct": 74,
+          "precision": 0.8043478260869565,
+          "recall": 0.4625,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 13
+        },
+        {
+          "sample": 3,
+          "source_sample": "153",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 11,
+          "correctly_recovered_observed_haplotypes": 11
+        },
+        {
+          "sample": 4,
+          "source_sample": "157",
+          "true_observations": 160,
+          "assigned_observations": 163,
+          "correct": 160,
+          "precision": 0.9815950920245399,
+          "recall": 1.0,
+          "observed_true_haplotypes": 16,
+          "correctly_recovered_observed_haplotypes": 16
+        },
+        {
+          "sample": 5,
+          "source_sample": "165",
+          "true_observations": 80,
+          "assigned_observations": 50,
+          "correct": 50,
+          "precision": 1.0,
+          "recall": 0.625,
+          "observed_true_haplotypes": 5,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 6,
+          "source_sample": "200",
+          "true_observations": 80,
+          "assigned_observations": 59,
+          "correct": 59,
+          "precision": 1.0,
+          "recall": 0.7375,
+          "observed_true_haplotypes": 26,
+          "correctly_recovered_observed_haplotypes": 18
+        },
+        {
+          "sample": 7,
+          "source_sample": "201",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 25
+        }
+      ],
+      "confusion_matrix_true_rows_predicted_columns": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          160,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          86,
+          0,
+          74,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          160,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          3,
+          0,
+          59,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 91,
+      "depth_per_sample_per_pool": 80,
+      "requested_w": 3,
+      "pool_memberships": [
+        [
+          0,
+          2,
+          4,
+          6
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "pool_to_sample_ratio": 0.5,
+      "observations": 1040,
+      "assigned_observations": 1040,
+      "assignment_entries": 1040,
+      "correct_assignments": 746,
+      "accuracy": 0.7173076923076923,
+      "recall": 0.7173076923076923,
+      "singleton_samples": [
+        7
+      ],
+      "non_singleton_sample_recall": 0.69375,
+      "unassigned": 0,
+      "ambiguous": 0,
+      "macro_sample_recall": 0.7328125,
+      "deconvolution_seconds": 0.5236866669729352,
+      "deconvolution": {
+        "w": 3,
+        "empty_samples": [
+          1
+        ],
+        "operations": 4,
+        "clustering_trace": [
+          {
+            "w": 3,
+            "requested_k": 18,
+            "effective_k": 18,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 15,
+            "effective_k": 15,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 12,
+            "effective_k": 12,
+            "converged": true,
+            "inner_converged": true
+          },
+          {
+            "w": 3,
+            "requested_k": 9,
+            "effective_k": 9,
+            "converged": true,
+            "inner_converged": true
+          }
+        ]
+      },
+      "design_trace": [
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 16,
+          "remaining": 12
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 8,
+          "remaining": 4
+        },
+        {
+          "steps": 4,
+          "fallback": false,
+          "bounded": false,
+          "tenure": 1,
+          "separated": 4,
+          "remaining": 0
+        }
+      ],
+      "per_sample": [
+        {
+          "sample": 0,
+          "source_sample": "53",
+          "true_observations": 240,
+          "assigned_observations": 507,
+          "correct": 240,
+          "precision": 0.47337278106508873,
+          "recall": 1.0,
+          "observed_true_haplotypes": 14,
+          "correctly_recovered_observed_haplotypes": 14
+        },
+        {
+          "sample": 1,
+          "source_sample": "80",
+          "true_observations": 160,
+          "assigned_observations": 0,
+          "correct": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "observed_true_haplotypes": 32,
+          "correctly_recovered_observed_haplotypes": 0
+        },
+        {
+          "sample": 2,
+          "source_sample": "142",
+          "true_observations": 160,
+          "assigned_observations": 92,
+          "correct": 74,
+          "precision": 0.8043478260869565,
+          "recall": 0.4625,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 13
+        },
+        {
+          "sample": 3,
+          "source_sample": "153",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 11,
+          "correctly_recovered_observed_haplotypes": 11
+        },
+        {
+          "sample": 4,
+          "source_sample": "157",
+          "true_observations": 160,
+          "assigned_observations": 160,
+          "correct": 160,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 16,
+          "correctly_recovered_observed_haplotypes": 16
+        },
+        {
+          "sample": 5,
+          "source_sample": "165",
+          "true_observations": 80,
+          "assigned_observations": 59,
+          "correct": 50,
+          "precision": 0.847457627118644,
+          "recall": 0.625,
+          "observed_true_haplotypes": 5,
+          "correctly_recovered_observed_haplotypes": 3
+        },
+        {
+          "sample": 6,
+          "source_sample": "200",
+          "true_observations": 80,
+          "assigned_observations": 62,
+          "correct": 62,
+          "precision": 1.0,
+          "recall": 0.775,
+          "observed_true_haplotypes": 26,
+          "correctly_recovered_observed_haplotypes": 21
+        },
+        {
+          "sample": 7,
+          "source_sample": "201",
+          "true_observations": 80,
+          "assigned_observations": 80,
+          "correct": 80,
+          "precision": 1.0,
+          "recall": 1.0,
+          "observed_true_haplotypes": 25,
+          "correctly_recovered_observed_haplotypes": 25
+        }
+      ],
+      "confusion_matrix_true_rows_predicted_columns": [
+        [
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          151,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          86,
+          0,
+          74,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          160,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          62,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80
+        ]
+      ]
+    }
+  ]
+}

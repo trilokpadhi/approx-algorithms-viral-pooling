@@ -1,0 +1,261 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{10233F}
+\definecolor{teal}{HTML}{087C83}
+\definecolor{soft}{HTML}{E9F4F4}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\insertframenumber/\inserttotalframenumber\hspace{4mm}\vspace{3mm}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\title{Viral Sample Pooling}
+\subtitle{Graph design and HCV sequence recovery}
+\author{Trilok Padhi (\texttt{02716700}) \and Mark Grinshpon (Panther ID: TBD)}
+\institute{Approximation Algorithms}
+\date{November 29, 2026}
+\begin{document}
+\begin{frame}\titlepage
+\note{This project implements the chapter's graph-based pool design and sequence deconvolution methods. The presentation uses a new subset of exactly 300 public HCV sequence records from eight specimens. The professor's intended unit for samples remains unconfirmed.}
+\end{frame}
+\begin{frame}[t]{Pooling reduces mixtures but makes identification harder}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item A specimen is material from one person. A pool mixes portions of several specimens.
+\item Sequencing produces genetic strings. Each pooled observation needs a source label.
+\item Our goal is fewer valid pools while keeping every specimen distinguishable.
+\end{itemize}
+\note{A person can carry many related HCV variants. In the laboratory, HCV RNA is converted into DNA before the target region is sequenced. Here we use published reconstructed sequences and simulate pooling. We did not handle blood, perform PCR or run a sequencer. Reduced pool count alone does not prove laboratory cost savings. Skums et al. (2016), Pooling Strategy for Massive Viral Sequencing, chapter 3, pp.57--83.}
+\end{frame}
+\begin{frame}[t]{The chapter uses two graphs at the start}
+\begin{columns}[T]\column{0.48\textwidth}\textbf{Compatibility graph G}\par\vspace{4mm}
+\begin{tikzpicture}[scale=1.15,every node/.style={circle,draw=ink,minimum size=7mm,fill=soft}]
+\node[] (A) at (0,1.6) {A};
+\node[] (B) at (2,1.6) {B};
+\node[] (C) at (0,0) {C};
+\node[] (D) at (2,0) {D};
+\draw[ink] (A) -- (B);
+\draw[ink] (A) -- (C);
+\draw[ink] (B) -- (C);
+\draw[ink] (C) -- (D);
+\end{tikzpicture}
+\par Edges allow shared pools. A pool must be a clique. G stays fixed.
+\column{0.48\textwidth}\textbf{Unresolved-pair graph H}\par\vspace{4mm}
+\begin{tikzpicture}[scale=1.15,every node/.style={circle,draw=ink,minimum size=7mm,fill=soft}]
+\node[] (A) at (0,1.6) {A};
+\node[] (B) at (2,1.6) {B};
+\node[] (C) at (0,0) {C};
+\node[] (D) at (2,0) {D};
+\draw[ink] (A) -- (B);
+\draw[ink] (A) -- (C);
+\draw[ink] (A) -- (D);
+\draw[ink] (B) -- (C);
+\draw[ink] (B) -- (D);
+\draw[ink] (C) -- (D);
+\end{tikzpicture}
+\par H starts complete. Delete pairs when a chosen pool separates them.\end{columns}
+\vfill\small Illustrative G. The public-data experiment assumes complete compatibility.
+\note{Both graphs have exactly the same vertices: specimens. G stays fixed and encodes allowed mixing. A pool must be a clique of G. H starts complete regardless of G, because every pair must be distinguished even if it is incompatible. GPDA deletes edges only from H. The sparse G shown here is an illustration. Our HCV experiment assumes G is complete because titers and epidemiological restrictions are unavailable. Skums et al. (2016), Pooling Strategy for Massive Viral Sequencing, chapter 3, pp.57--83.}
+\end{frame}
+\begin{frame}[t]{Viral Sample Pool Design}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item Input: compatibility graph G=(V,E), n specimens, capacity T.
+\item Objective: minimize the number of pools m.
+\item Every specimen appears in a pool. Every pool is a clique of G with size at most T.
+\item Every pair has different membership signatures: some pool contains exactly one member.
+\end{itemize}
+\note{Formally minimize |P| subject to union of P\_i equal to V, 1 <= |P\_i| <= T, each induced G[P\_i] complete, and for every u != v some i has |P\_i intersect \{u,v\}|=1. Distinguishability is mandatory. It is not a soft objective to satisfy as much as possible. A valid design does not guarantee correct clustering. Skums et al. (2016), Pooling Strategy for Massive Viral Sequencing, chapter 3, pp.57--83.}
+\end{frame}
+\begin{frame}[t]{GPDA greedily separates unresolved pairs}
+\begin{columns}[T]
+\column{0.32\textwidth}\small\textbf{Initially: 6 pairs}\par\begin{tikzpicture}[scale=0.85,every node/.style={circle,draw=ink,minimum size=7mm,fill=soft}]
+\node[] (A) at (0,1.6) {A};
+\node[] (B) at (2,1.6) {B};
+\node[] (C) at (0,0) {C};
+\node[] (D) at (2,0) {D};
+\draw[ink] (A) -- (B);
+\draw[ink] (A) -- (C);
+\draw[ink] (A) -- (D);
+\draw[ink] (B) -- (C);
+\draw[ink] (B) -- (D);
+\draw[ink] (C) -- (D);
+\end{tikzpicture}
+\column{0.32\textwidth}\small\textbf{After \{A,B\}: 2 pairs}\par\begin{tikzpicture}[scale=0.85,every node/.style={circle,draw=ink,minimum size=7mm,fill=soft}]
+\node[fill=teal,text=white] (A) at (0,1.6) {A};
+\node[fill=teal,text=white] (B) at (2,1.6) {B};
+\node[] (C) at (0,0) {C};
+\node[] (D) at (2,0) {D};
+\draw[ink] (A) -- (B);
+\draw[ink] (C) -- (D);
+\end{tikzpicture}
+\column{0.32\textwidth}\small\textbf{After \{A,C\}: 0 pairs}\par\begin{tikzpicture}[scale=0.85,every node/.style={circle,draw=ink,minimum size=7mm,fill=soft}]
+\node[fill=teal,text=white] (A) at (0,1.6) {A};
+\node[] (B) at (2,1.6) {B};
+\node[fill=teal,text=white] (C) at (0,0) {C};
+\node[] (D) at (2,0) {D};
+\end{tikzpicture}
+\end{columns}\vfill Add singleton \texttt{\{D\}} for coverage.\par\vspace{2mm}
+Signatures: A=110, B=100, C=010, D=001.\par\vspace{2mm}
+\small Four mutually compatible specimens, capacity T=2. Illustrative greedy choices.
+\note{Four mutually compatible specimens and capacity two form an illustrative example, not biological data. H initially has six edges. Pool \{A,B\} separates AC, AD, BC, BD, leaving AB and CD. Pool \{A,C\} separates both remaining pairs. D is uncovered, so add singleton \{D\}. Final signatures are A=110, B=100, C=010, D=001. Three pools are necessary because two pools give only three nonzero signatures. The displayed pool order illustrates valid greedy choices and does not claim the implementation uses these exact ties. Skums et al. (2016), Pooling Strategy for Massive Viral Sequencing, chapter 3, pp.57--83.}
+\end{frame}
+\begin{frame}[t]{Tabu search selects each candidate pool}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item Score a candidate by the number of unresolved pairs it separates.
+\item Penalize incompatible pairs inside the candidate by M=|E(H)|+1 each.
+\item Start from a half-approximate MaxCut and examine both orientations.
+\item Use improving vertex moves, undo operations and temporary forbidden moves. Trim to capacity T.
+\end{itemize}
+\vfill \small Heuristic pool selection. The 1/2 guarantee applies only to the MaxCut initialization.
+\note{The objective is cut\_H(A,V\textbackslash{}A) minus M times the number of nonedges of G inside A. The chapter gives the flip gains. Our code treats nonpositive gain as a stop/undo condition, records only feasible cliques, caps search and provides a singleton fallback. GPDA with heuristic tabu selection has no proved end-to-end approximation ratio in our implementation. The one-half guarantee belongs only to the MaxCut initialization. Skums et al. (2016), Pooling Strategy for Massive Viral Sequencing, chapter 3, pp.57--83.}
+\end{frame}
+\begin{frame}[t]{Sequence recovery uses nested procedures}
+\begin{center}\begin{tikzpicture}[node distance=4cm,every node/.style={draw=ink,fill=soft,minimum width=2.7cm,minimum height=1.2cm}]
+\node (pd) at (0,0) {PD};\node (gi) at (4.4,0) {GI};\node (kg) at (8.8,0) {kGEM};
+\draw[-{Latex}] (pd)--(gi);\draw[-{Latex}] (gi)--(kg);\end{tikzpicture}\end{center}
+\begin{itemize}
+\item PD manages the pool-refinement queue.
+\item GI keeps clusters represented in both pools.
+\item kGEM clusters aligned reads using a likelihood model.
+\end{itemize}
+\vfill k = W times the number of specimens in the union of two pools.
+\note{These are cooperating procedures, not competing algorithms. GPDA calls OCBGRP tabu search during design. During recovery PD calls GI, which calls kGEM. A population might contribute slightly different variants to each pool, so literal string intersections can miss it. GI clusters the union of reads, requests k=W times the union specimen count, and keeps clusters with both origins. Queue differences remove observation IDs. We replace both queue operands, an explicit chapter interpretation. Skums et al. (2016), Pooling Strategy for Massive Viral Sequencing, chapter 3, pp.57--83. kGEM seeds the most frequent read then farthest-first Hamming seeds, fits mixture weights by EM, updates smoothed consensus alleles, and assigns each read by its posterior. The observation likelihood is a product over aligned positions, computed in log space.}
+\end{frame}
+\begin{frame}[t]{Exactly 300 public sequence records}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+\textbf{Specimen ID} & \textbf{Selected records} & \textbf{Original records}\\
+\midrule
+53 & 14 & 16\\
+80 & 62 & 70\\
+142 & 31 & 35\\
+153 & 21 & 24\\
+157 & 18 & 20\\
+165 & 5 & 5\\
+200 & 48 & 54\\
+201 & 101 & 114\\
+\bottomrule
+\end{tabularx}
+\vfill
+\small 300 records from 8 specimens. The professor's intended meaning of ``samples'' needs confirmation.
+\note{Working interpretation of the requested 300-sample limit: exactly 300 sequence records, not 300 patients. Reserve one record per specimen and allocate the remainder proportionally by largest remainders. Uniformly sample records within each specimen using selection seed 300, without inspecting outcome quality. Normalize retained frequency mass, remove gaps, and realign only the selected 300 records using MAFFT 7.526. Janiak et al. (2019), doi:10.1038/s41598-019-49258-y. Dataset: Kamila Caraballo Cortes (2019), doi:10.5281/zenodo.3266795, CC BY 4.0.}
+\end{frame}
+\begin{frame}[t]{Experimental protocol}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item Input: 300 haplotype records, 296 distinct aligned strings, 180 columns.
+\item Assume all pairs compatible. Set T=4. GPDA produces 4 pools for 8 specimens.
+\item Draw 80 observations per included specimen per pool: 1,040 simulated observations per run.
+\item Run seeds 91--95. Start W=2 and retry through W=4 only if a specimen is empty.
+\end{itemize}
+\vfill \small Real public HCV sequences. Computationally simulated mixtures and sampling.
+\note{The input limit counts source sequence records. Independent resampling can create more observations than source records. Ground-truth source labels are used only for scoring and are withheld from clustering. The 300 records are reconstructed haplotypes, not raw RNA sequencing reads. Frequency renormalization and subset selection change the input distribution. These results replace the older 338-record presentation figures. Janiak et al. (2019), doi:10.1038/s41598-019-49258-y. Dataset: Kamila Caraballo Cortes (2019), doi:10.5281/zenodo.3266795, CC BY 4.0.}
+\end{frame}
+\begin{frame}[t]{Output-quality metrics}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item Pool-to-specimen ratio: m/n. Here, 4/8=0.50.
+\item Assignment accuracy: correct predicted entries / all predicted entries.
+\item Read recall: observations assigned to their true specimen / all observations.
+\item Macro recall averages specimen recalls equally. Also report recall excluding the singleton specimen.
+\end{itemize}
+\vfill \small Track empty specimens, unassigned reads, duplicate assignments and clustering convergence.
+\note{Accuracy and read recall coincide in these runs because all observations receive exactly one assignment. Both metrics can hide poor specimen-specific recall. Specimen 201 has a singleton pool, which makes its recovery trivial. Excluding singleton specimens gives a useful additional metric. Pool ratio 0.50 does not demonstrate 50\% monetary savings because sequencing depth and cost are not fixed.}
+\end{frame}
+\begin{frame}[t]{Mean assignment accuracy is 71.77\%}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+\textbf{Seed} & \textbf{Correct / total} & \textbf{Accuracy} & \textbf{Final W}\\
+\midrule
+91 & 753/1040 & 72.40\% & 4\\
+92 & 761/1040 & 73.17\% & 4\\
+93 & 736/1040 & 70.77\% & 3\\
+94 & 744/1040 & 71.54\% & 4\\
+95 & 738/1040 & 70.96\% & 4\\
+\bottomrule
+\end{tabularx}
+\vfill
+\small Range 70.77--73.17\%. Macro recall 72.77\%. Recall excluding singleton specimen 69.42\%.
+\note{These are newly executed results for the selected 300 records. The mean accuracy is 71.769230769\%. Every observation was assigned once. Seed 94 leaves specimen 80 empty after W=4, although its observations are assigned to other specimens. Five seeds resample the same eight specimens and are not independent clinical cohorts. Source: results/public\_hcv\_300/result.json.}
+\end{frame}
+\begin{frame}[t]{Recovery varies greatly across specimens}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+\textbf{Specimen} & \textbf{Correct / true observations} & \textbf{Recall}\\
+\midrule
+53 & 240/240 & 100.00\%\\
+80 & 8/160 & 5.00\%\\
+142 & 73/160 & 45.62\%\\
+153 & 80/80 & 100.00\%\\
+157 & 160/160 & 100.00\%\\
+165 & 50/80 & 62.50\%\\
+200 & 62/80 & 77.50\%\\
+201 & 80/80 & 100.00\%\\
+\bottomrule
+\end{tabularx}
+\vfill
+\small Seed 91. Specimen 201 occupies a singleton pool. Specimen 80 has only 5\% recall.
+\note{A positive recovered set does not imply a correct specimen assignment. In this run only 8 of the 160 observations from specimen 80 were recovered correctly. The automatic retry checks empty sets, not accuracy, because true labels are unavailable in real use. Specimen 201 requires no deconvolution of a mixed specimen population. Source: results/public\_hcv\_300/result.json.}
+\end{frame}
+\begin{frame}[t]{Clustering multiplier W changes recovery}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+\textbf{Fixed W} & \textbf{Correct / total} & \textbf{Accuracy} & \textbf{Empty specimen IDs}\\
+\midrule
+1 & 521/1040 & 50.10\% & 80, 157\\
+2 & 743/1040 & 71.44\% & 80\\
+3 & 746/1040 & 71.73\% & 80\\
+\bottomrule
+\end{tabularx}
+\vfill
+\small Seed 91, retries disabled. This compares settings within one algorithm.
+\note{W controls how many clusters GI requests. On this subset W=1 gives 50.10\%, W=2 gives 71.44\%, and W=3 gives 71.73\%. Specimen 80 remains empty even at fixed W=3. The adaptive main experiment reaches W=4 for seed 91 and scores 72.40\%. More clusters are not guaranteed to help. This is a sensitivity analysis, not an independent-baseline comparison. Source: results/public\_hcv\_300/result.json.}
+\end{frame}
+\begin{frame}[t]{Implementation and chapter fidelity}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item Python standard library for graph design, FASTA processing, clustering and evaluation.
+\item MAFFT 7.526 prepares the selected public sequence alignment.
+\item Documented changes: stopping-condition interpretations, bounded tabu search and queue refinement.
+\item An exact clique-cut oracle verifies small instances. It does not optimize the whole design.
+\end{itemize}
+\note{The code implements GPDA, OCBGRP tabu search, PD/IS, GI and kGEM from the chapter. It is not a verbatim reproduction. kGEM uses epsilon=0.01, squared-frequency tolerance 1e-9, maximum 500 inner and 100 outer iterations, and log-domain probabilities. Tabu uses 10,000 iterations per orientation and bounded tenure retries. The graph equations, feasibility and sample-separation constraints have verification tests. Skums et al. (2016), Pooling Strategy for Massive Viral Sequencing, chapter 3, pp.57--83.}
+\end{frame}
+\begin{frame}[t]{Limitations and next steps}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item The 300-record interpretation remains provisional. The data represents only 8 specimens.
+\item All-pairs compatibility is an assumption. No laboratory pooling or sequencing-error simulation.
+\item One sequence occurs in multiple specimens. Clustering can merge or split specimen populations.
+\item Next: trace specimen 80's misassignments and compare a separate recovery baseline.
+\end{itemize}
+\note{Our main conclusion is that fewer feasible pools do not guarantee accurate recovery. VSPD is NP-hard, and the implementation gives heuristic designs without a proved approximation ratio. The biological evidence covers one genotype-1 subset from one study. Source estimates are reconstructed haplotypes. Renormalizing frequencies after subsetting removes some original variant mass. A future study should vary one experimental factor at a time and verify what the professor means by 300 samples.}
+\end{frame}
+\begin{frame}[t]{References and project files}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item Skums et al. (2016). Pooling Strategy for Massive Viral Sequencing. Chapter 3, pp.57--83.
+\item Janiak et al. (2019). Scientific Reports. DOI 10.1038/s41598-019-49258-y.
+\item Caraballo Cortes (2019). HCV HVR1 sequence dataset. DOI 10.5281/zenodo.3266795. CC BY 4.0.
+\item Code and reproducible 300-record experiment: github.com/trilokpadhi/approx-algorithms-viral-pooling
+\end{itemize}
+\note{The chapter is the primary algorithm specification. The public dataset provides reconstructed HCV HVR1 sequences and frequency estimates. The repository includes subset provenance, per-specimen metrics, confusion matrices, and both the presentation source and its LaTeX version. No original copyrighted chapter PDF is distributed.}
+\end{frame}
+\end{document}
