@@ -20,7 +20,7 @@ def main():
                          'signature_lower_bound':case['signature_weight_lower_bound'],
                          'instance_ratio_upper_bound':m['pool_count']/case['signature_weight_lower_bound']})
     with (folder/'design_results.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n');writer.writeheader();writer.writerows(rows)
     main_cases=[c for c in d['cases'] if c['name']=='full_hcv_complete_assumed']
     selected=next(c for c in main_cases if c['capacity']==4)
     lines=['# Full-cohort comparison of compatibility-aware GPDA extensions','',
