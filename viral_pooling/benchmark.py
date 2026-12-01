@@ -39,14 +39,17 @@ def dataset_statistics(sequences, samples):
             'max_within_sample_hamming': max(distances, default=0)}
 
 
-def run_trial(sequences, samples, seed=91, depth=80, w=2, max_w=4):
+def run_trial(sequences, samples, seed=91, depth=80, w=2, max_w=4, pool_design=None, capacity=4):
     if depth < 1:
         raise ValueError('positive depth required')
     n = len(samples)
     # Controlled design assumption: titers/epidemiological exclusions unavailable.
     g = {frozenset(pair) for pair in combinations(range(n), 2)}
-    design, design_trace = gpda(n, g, 4)
-    validate_design(n, g, design, 4)
+    if pool_design is None:
+        design, design_trace = gpda(n, g, capacity)
+    else:
+        design, design_trace = [frozenset(p) for p in pool_design], []
+    validate_design(n, g, design, capacity)
     rng = random.Random(seed)
     pools, truth, reads = [], {}, {}
     for pool_id, members in enumerate(design):

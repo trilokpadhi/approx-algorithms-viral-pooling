@@ -1,4 +1,25 @@
 # Viral sequencing pooling — chapter implementation
+## Full public dataset: current main experiment
+
+We now use **all 101 source specimen files and all 1,586 sequence entries** from
+the public HCV deposit. The previous 1,584 count counted FASTA headers and missed
+two headerless single-sequence files. Every file is preserved and checksummed;
+normalization exceptions are documented. The eight-specimen experiments below
+remain historical comparisons, not the current dataset size.
+
+```sh
+python3 -m viral_pooling.full_benchmark
+```
+
+The full alignment has 221 columns. Chapter GPDA produces 44 pools at T=4,
+16 at T=15, 12 at T=25 and 10 at T=35 under assumed complete compatibility.
+Five recovery trials at T=4 give 95.07% mean assigned-entry accuracy and 94.57%
+mean recall over all input observations. This change in cohort is not evidence
+of an improved algorithm. Some observations remain unassigned.
+
+See [full dataset and source exceptions](data/public_hcv_all/README.md) and
+[protocol, per-seed results and limitations](results/public_hcv_all/README.md).
+
 
 A runnable, single-process Python implementation of the computational methods in
 Skums et al., **“Pooling Strategy for Massive Viral Sequencing,” Chapter 3** of

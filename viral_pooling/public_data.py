@@ -58,7 +58,7 @@ def fetch(folder):
     (folder / 'provenance.json').write_text(json.dumps(provenance, indent=2) + '\n')
 
 
-def prepare(folder):
+def prepare(folder, parser=parse_frequency_fasta):
     """Remove source alignment gaps, then globally align all specimens together."""
     provenance = json.loads((folder / 'provenance.json').read_text())
     records, samples, mapping = {}, [], []
@@ -66,7 +66,7 @@ def prepare(folder):
         path = folder / item['local_filename']
         if hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']:
             raise ValueError('local source checksum mismatch')
-        rows = parse_frequency_fasta(path)
+        rows = parser(path)
         total = sum(f for _, _, f in rows)
         keys = []
         for j, (original, seq, frequency) in enumerate(rows):
