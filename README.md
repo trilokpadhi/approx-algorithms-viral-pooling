@@ -1,5 +1,30 @@
 # Viral sequencing pooling — chapter implementation
-## Full public dataset: current main experiment
+
+## Current comparison: compatibility-aware GPDA extensions
+
+All methods retain the compatibility graph, capacity, specimen coverage and
+pair separation. The comparison uses all **101 specimen files and 1,586 sequence
+entries**. The chapter baseline is our documented executable interpretation,
+not the original authors' binary. New methods are structure-aware exact next-pool
+selection, entropy/information-gain selection, and LP-guided pool generation with
+restricted integer selection. The graph-free exploration below is historical.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[research]'
+.venv/bin/python -m viral_pooling.research_benchmark
+.venv/bin/python -m viral_pooling.research_recovery
+.venv/bin/python -m viral_pooling.research_report
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Main G is assumed complete because source-linked mixing metadata is unavailable.
+Additional titer-threshold graphs use clearly labeled simulated metadata, never
+invented measured patient titers. See [methods, theory and related work](results/research_comparison/METHODOLOGY.md)
+and [comparison results](results/research_comparison/README.md). Earlier reports,
+presentations and fixed-depth recovery results are historical protocols.
+
+## Full public dataset: chapter baseline
 
 We now use **all 101 source specimen files and all 1,586 sequence entries** from
 the public HCV deposit. The previous 1,584 count counted FASTA headers and missed
@@ -34,14 +59,14 @@ steps is available in [PROGRESS_REPORT.md](PROGRESS_REPORT.md). The
 [Overleaf-ready LaTeX project](report/README.md) and [compiled PDF](report/progress-report.pdf)
 are also included.
 
-## Presentation and 300-record experiment
+## Historical presentation and 300-record experiment
 
 The [presentation](presentation/README.md) includes a Beamer LaTeX source, a PDF,
 and speaker notes explaining both initial graphs and the chapter's algorithms.
 It uses a newly evaluated subset of **300 public HCV sequence records from eight
 specimens**, with 71.77% mean assignment accuracy over five sampling seeds.
-The professor's intended unit for “300 samples” remains unconfirmed; these are
-not 300 patient specimens. The existing report below retains the earlier
+That experiment interpreted the earlier 300-sample limit as sequence records,
+not patient specimens. The current main experiment uses the full cohort. The existing report below retains the earlier
 338-record experiment. See the [300-record dataset notes](data/public_hcv_300/README.md).
 
 ```sh
@@ -271,9 +296,9 @@ membership also multiplies these values by the current mixture weights and
 normalizes across centroids. kGEM alternates mixture fitting and consensus
 updates, then assigns each observation to its highest-posterior cluster.
 
-## Algorithms-focused course extension
+## Earlier exploratory Set Cover extension (historical)
 
-The main course presentation now studies a graph-free Test Cover / Set Cover
+An earlier course presentation explored a graph-free Test Cover / Set Cover
 extension, with exact greedy candidate selection and a harmonic approximation
 bound for its stated candidate family. The original chapter implementation is
 retained as a comparison. The extension omits biological compatibility constraints.

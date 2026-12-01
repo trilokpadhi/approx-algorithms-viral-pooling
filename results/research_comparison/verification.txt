@@ -1,0 +1,42 @@
+test_end_to_end_both_solvers (test_demo.DemoTests.test_end_to_end_both_solvers) ... ok
+test_boundary (test_design.DesignTests.test_boundary) ... ok
+test_equations_exhaustive (test_design.DesignTests.test_equations_exhaustive) ... ok
+test_oracle_known_cut (test_design.DesignTests.test_oracle_known_cut) ... ok
+test_search_bound_fallback (test_design.DesignTests.test_search_bound_fallback) ... ok
+test_small_graphs_all_feasible (test_design.DesignTests.test_small_graphs_all_feasible) ... ok
+test_tabu_vs_oracle_random (test_design.DesignTests.test_tabu_vs_oracle_random) ... ok
+test_titer_and_epidemiology (test_design.DesignTests.test_titer_and_epidemiology) ... ok
+test_all_source_files_and_every_entry_preserved (test_full_public.FullPublicTests.test_all_source_files_and_every_entry_preserved) ... ok
+test_cached_design_does_not_change_trial_results (test_full_public.FullPublicTests.test_cached_design_does_not_change_trial_results) ... ok
+test_full_designs_are_feasible (test_full_public.FullPublicTests.test_full_designs_are_feasible) ... ok
+test_source_exceptions_are_explicit (test_full_public.FullPublicTests.test_source_exceptions_are_explicit) ... ok
+test_capacity_allocation (test_limited_public.LimitedPublicTests.test_capacity_allocation) ... ok
+test_committed_subset_lineage (test_limited_public.LimitedPublicTests.test_committed_subset_lineage) ... ok
+test_presentation_metrics_match_new_results (test_limited_public.LimitedPublicTests.test_presentation_metrics_match_new_results) ... ok
+test_malformed_frequency_metadata (test_public_benchmark.PublicDataTests.test_malformed_frequency_metadata) ... ok
+test_membership_and_frequency_metadata (test_public_benchmark.PublicDataTests.test_membership_and_frequency_metadata) ... ok
+test_metrics_detect_wrong_and_unassigned_reads (test_public_benchmark.PublicDataTests.test_metrics_detect_wrong_and_unassigned_reads) ... ok
+test_public_end_to_end_conservation_and_diagnostics (test_public_benchmark.PublicDataTests.test_public_end_to_end_conservation_and_diagnostics) ... ok
+test_source_checksums_and_alignment_preserve_bases (test_public_benchmark.PublicDataTests.test_source_checksums_and_alignment_preserve_bases) ... ok
+test_exact_pair_and_entropy_oracles_against_all_feasible_pools (test_research_design.ResearchDesignTests.test_exact_pair_and_entropy_oracles_against_all_feasible_pools) ... ok
+test_full_designs_on_complete_and_titer_graphs (test_research_design.ResearchDesignTests.test_full_designs_on_complete_and_titer_graphs) ... ok
+test_lp_generation_retains_feasibility_and_incumbent (test_research_design.ResearchDesignTests.test_lp_generation_retains_feasibility_and_incumbent) ... ok
+test_matched_budget_preserves_source_multisets_across_designs (test_research_design.ResearchDesignTests.test_matched_budget_preserves_source_multisets_across_designs) ... ok
+test_saved_full_comparison_validity_and_matched_observation_budget (test_research_design.ResearchDesignTests.test_saved_full_comparison_validity_and_matched_observation_budget) ... ok
+test_scaled_dual_is_feasible_for_every_small_candidate (test_research_design.ResearchDesignTests.test_scaled_dual_is_feasible_for_every_small_candidate) ... ok
+test_signature_weight_capacity_bound (test_research_design.ResearchDesignTests.test_signature_weight_capacity_bound) ... ok
+test_weighted_pricing_matches_requirement_score_and_retains_G (test_research_design.ResearchDesignTests.test_weighted_pricing_matches_requirement_score_and_retains_G) ... ok
+test_chapter_example_one (test_sequence.SequenceTests.test_chapter_example_one) ... ok
+test_empty_retry_and_unseparated (test_sequence.SequenceTests.test_empty_retry_and_unseparated) ... ok
+test_fasta (test_sequence.SequenceTests.test_fasta) ... ok
+test_k_cap_and_input_validation (test_sequence.SequenceTests.test_k_cap_and_input_validation) ... ok
+test_kgem_known_mixture (test_sequence.SequenceTests.test_kgem_known_mixture) ... ok
+test_sampling_variants_generalized_intersection (test_sequence.SequenceTests.test_sampling_variants_generalized_intersection) ... ok
+test_greedy_maximizes_full_remaining_requirement_gain (test_test_cover.TestCoverTests.test_greedy_maximizes_full_remaining_requirement_gain) ... ok
+test_missing_candidates_and_scalability_cap_fail_explicitly (test_test_cover.TestCoverTests.test_missing_candidates_and_scalability_cap_fail_explicitly) ... ok
+test_optimality_certificates_and_nonoptimal_greedy_case (test_test_cover.TestCoverTests.test_optimality_certificates_and_nonoptimal_greedy_case) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.902s
+
+OK

@@ -1,5 +1,6 @@
 """Controlled synthetic/public-HCV comparison; pooling remains simulated."""
 import argparse
+import hashlib
 from itertools import combinations
 import json
 import math
@@ -39,7 +40,7 @@ def dataset_statistics(sequences, samples):
             'max_within_sample_hamming': max(distances, default=0)}
 
 
-def run_trial(sequences, samples, seed=91, depth=80, w=2, max_w=4, pool_design=None, capacity=4):
+def run_trial(sequences, samples, seed=91, depth=80, w=2, max_w=4, pool_design=None, capacity=4, observation_budget=None, coupled_sampling=False):
     if depth < 1:
         raise ValueError('positive depth required')
     n = len(samples)
@@ -51,12 +52,25 @@ def run_trial(sequences, samples, seed=91, depth=80, w=2, max_w=4, pool_design=N
         design, design_trace = [frozenset(p) for p in pool_design], []
     validate_design(n, g, design, capacity)
     rng = random.Random(seed)
+    memberships = [sum(v in p for p in design) for v in range(n)]
+    if observation_budget is not None and observation_budget < n:
+        raise ValueError('observation budget must cover every specimen')
+    totals = ([observation_budget // n + (v < observation_budget % n) for v in range(n)]
+              if observation_budget is not None else None)
+    if totals is not None and any(total < count for total,count in zip(totals,memberships)):
+        raise ValueError('budget must give at least one observation per specimen-pool membership')
+    sample_rng = [random.Random(f'{seed}:{v}') for v in range(n)] if coupled_sampling else None
+    appearances = [0] * n
     pools, truth, reads = [], {}, {}
     for pool_id, members in enumerate(design):
         observations = {}
         for sample in sorted(members):
             source = samples[sample]
-            selected = rng.choices(source['haplotypes'], weights=source['frequencies'], k=depth)
+            count = depth if totals is None else (totals[sample] // memberships[sample]
+                    + (appearances[sample] < totals[sample] % memberships[sample]))
+            appearances[sample] += 1
+            sampler = sample_rng[sample] if coupled_sampling else rng
+            selected = sampler.choices(source['haplotypes'], weights=source['frequencies'], k=count)
             for key in selected:
                 obs = f'p{pool_id}_r{len(observations)}'
                 observations[obs] = sequences[key]
@@ -93,7 +107,12 @@ def run_trial(sequences, samples, seed=91, depth=80, w=2, max_w=4, pool_design=N
                            'recall': len(right) / len(expected) if expected else 0,
                            'observed_true_haplotypes': len(observed_haplotypes),
                            'correctly_recovered_observed_haplotypes': len(recovered_haplotypes)})
-    return {'seed': seed, 'depth_per_sample_per_pool': depth, 'requested_w': w,
+    from collections import Counter
+    truth_counts = Counter((truth[key], reads[key]) for key in truth)
+    truth_fingerprint = hashlib.sha256(json.dumps(sorted((s,r,count) for (s,r),count in truth_counts.items())).encode()).hexdigest()
+    return {'seed': seed, 'depth_per_sample_per_pool': depth if totals is None else None,
+            'observation_budget': observation_budget, 'coupled_sampling': coupled_sampling,
+            'source_multiset_sha256': truth_fingerprint, 'requested_w': w,
             'pool_memberships': [sorted(p) for p in design], 'pool_to_sample_ratio': len(design) / n,
             'observations': len(truth), 'assigned_observations': assigned,
             'assignment_entries': entries, 'correct_assignments': correct,
