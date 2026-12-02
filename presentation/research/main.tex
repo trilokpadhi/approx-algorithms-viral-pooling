@@ -21,7 +21,7 @@
 \newcommand{\source}[1]{\par\vfill{\tiny\color{gray}#1}}
 \newcommand{\claim}[1]{\par\vspace{3mm}{\color{ppBlue}\bfseries #1}}
 \title{Compatibility-Aware Viral Sample Pooling}
-\subtitle{Chapter reproduction and three pool-design extensions}
+\subtitle{Greedy algorithms, structural improvements and recovery tradeoffs}
 \author{Trilok Padhi\enspace (02716700)\\Mark Grinshpon\enspace (Panther ID: TBD)}
 \date{Approximation Algorithms Course Project}
 \tikzset{flow/.style={draw=ppBlue,rounded corners=2mm,fill=ppBlue!7,minimum height=9mm,align=center,font=\small},arr/.style={-{Stealth},thick,draw=ppBlue},vertex/.style={circle,draw=ppBlue,fill=white,minimum size=7mm,font=\small}}
@@ -29,12 +29,38 @@
 \begin{frame}[plain]
 \vspace{10mm}{\color{ppBlue}\small APPROXIMATION ALGORITHMS}\par\vspace{6mm}
 {\LARGE\bfseries Compatibility-Aware\\[2mm] Viral Sample Pooling}\par\vspace{5mm}
-{\large Chapter reproduction and three pool-design extensions}\par\vspace{7mm}
+{\large Greedy algorithms, structural improvements and recovery tradeoffs}\par\vspace{7mm}
 Trilok Padhi (02716700)\\[2mm]Mark Grinshpon (Panther ID: TBD)
 \par\vspace{5mm}\small Full public HCV cohort: 101 specimens, 1,586 sequence entries
 \end{frame}
 
-\begin{frame}{Pooling reduces preparations while preserving source identity}
+\begin{frame}{The question we study}
+\Large Can we sequence fewer mixtures while still identifying the original sample sources?
+\par\vspace{7mm}\normalsize
+\begin{enumerate}
+\item Understand pooling and the identification constraints.
+\item Study the published greedy algorithm using a small example.
+\item Develop three changes to its pool-selection step.
+\item Compare pool counts and recovery on public HCV sequences.
+\end{enumerate}
+\source{This talk studies Skums et al., Pooling Strategy for Massive Viral Sequencing, DOI 10.1002/9781119272182.ch3, and our implementation/extensions.}
+\end{frame}
+
+\begin{frame}{Biological context: what is one input sample?}
+\begin{columns}[T]\column{.48\textwidth}
+\textbf{A specimen}\par\vspace{3mm}
+A source sample from one person or collection. In our experiment, one public specimen file supplies its reconstructed viral variants.\\[3mm]
+A person can carry several similar versions of the virus. A sequence records the order of nucleotide letters in one variant.
+\column{.48\textwidth}
+\textbf{Sequencing and pooling}\par\vspace{3mm}
+A sequencing preparation processes biological material. Mixing material from several specimens creates one pool.\\[3mm]
+The instrument observes sequences from the mixture. Computational recovery tries to assign those observations back to their specimen sources.
+\end{columns}
+\claim{A specimen, a sequence record and a pool are three different units.}
+\source{Our dataset contains reconstructed HCV HVR1 variants. We simulate pooled sequence observations rather than performing a new laboratory experiment.}
+\end{frame}
+
+\begin{frame}{Why mix samples before sequencing?}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \x/\lab/\col in {0/A/ppBlue,1.4/B/ppOrange,2.8/C/ppPurple,4.2/D/ppGreen}{
@@ -55,7 +81,7 @@ Trilok Padhi (02716700)\\[2mm]Mark Grinshpon (Panther ID: TBD)
 \source{Conceptual illustration, not a laboratory photograph. Chapter: Skums et al., DOI 10.1002/9781119272182.ch3. Recovery quality is evaluated separately.}
 \end{frame}
 
-\begin{frame}{Overlapping pools encode specimen identities}
+\begin{frame}{How overlapping pools identify specimens}
 \begin{columns}[c]
 \column{.43\textwidth}
 \centering
@@ -73,7 +99,34 @@ Recovery uses the known design and pooled sequence observations to infer specime
 \source{Illustrative design assumes complete compatibility. The experiment uses simulated observations from real reconstructed HCV variants.}
 \end{frame}
 
-\begin{frame}{Viral Sample Pooling Design: formal model}
+\begin{frame}{What makes a pooling design valid?}
+\begin{columns}[T]\column{.47\textwidth}
+\textbf{Each pool must be feasible}\par\vspace{3mm}
+Capacity $T$ is the largest number of specimens allowed in a pool.\\[3mm]
+Compatibility says which specimens may mix. Every pair inside a pool must be compatible.
+\column{.47\textwidth}
+\textbf{The whole design must identify specimens}\par\vspace{3mm}
+Every specimen must appear in at least one pool.\\[3mm]
+Every specimen must have a different nonzero membership signature. For each pair, some pool must include exactly one of them.
+\end{columns}
+\claim{We minimize pool count while satisfying every constraint. Recovery accuracy is measured afterward.}
+\end{frame}
+
+\begin{frame}{Why is finding the best design difficult?}
+For $n$ specimens there are $2^n-1$ nonempty subsets before compatibility and capacity filtering.
+\par\vspace{4mm}
+Even with complete compatibility, capacity $T$ permits
+\[
+\sum_{k=1}^{T}\binom nk
+\]
+candidate pools. A design chooses a collection of these candidates.
+\par\vspace{4mm}
+A pool that separates many pairs now can leave difficult pairs for later. The best next pool need not belong to the best complete design.
+\claim{VSPD is NP-hard. We compare feasible greedy and optimization-based methods, and keep their guarantees explicit.}
+\source{Skums et al., VSPD formulation and complexity result.}
+\end{frame}
+
+\begin{frame}{The optimization problem}
 Input: specimens $V$, compatibility graph $G=(V,E)$ and capacity $T$.
 \[
 \min_{\mathcal P=\{P_1,\ldots,P_m\}} m
@@ -88,7 +141,7 @@ G[P_i]&\text{ is complete} &&\text{compatible mixtures}\\
 \source{Skums et al., chapter 3, VSPD formulation. NP-hard optimization motivates feasible heuristic designs.}
 \end{frame}
 
-\begin{frame}{Compatibility restricts candidates, unresolved pairs drive selection}
+\begin{frame}{Two graphs: allowed mixtures and unresolved identities}
 \begin{columns}[T]
 \column{.48\textwidth}\textbf{Fixed compatibility graph $G$}\\[2mm]
 \centering\begin{tikzpicture}[scale=.82]
@@ -108,7 +161,39 @@ After pool $\{A,B\}$, the four cross-pairs are separated. Only $AB$ and $CD$ rem
 \source{Illustrative G only. The full public-data experiment assumes complete G because specimen-linked compatibility metadata are unavailable.}
 \end{frame}
 
-\begin{frame}{Chapter GPDA: a sequence of compatible clique cuts}
+\begin{frame}{A graph cut simply divides vertices into two sides}
+\begin{columns}[c]\column{.52\textwidth}
+\centering\begin{tikzpicture}[scale=1.1]
+\node[vertex,fill=ppBlue!15] (A) at (0,1.4) {A};\node[vertex,fill=ppBlue!15] (B) at (0,0) {B};
+\node[vertex] (C) at (3,1.4) {C};\node[vertex] (D) at (3,0) {D};
+\draw[gray] (A)--(B);\draw[gray] (C)--(D);
+\foreach \u/\v in {A/C,A/D,B/C,B/D}{\draw[thick,ppOrange] (\u)--(\v);}
+\draw[dashed,gray] (1.5,-.5)--(1.5,2);
+\node at (0,2.1) {Inside pool $P$};\node at (3,2.1) {Outside pool};
+\end{tikzpicture}
+\column{.44\textwidth}
+Take $P=\{A,B\}$. The other side is $V\setminus P=\{C,D\}$.\\[3mm]
+The four orange edges cross the division. They form the \textbf{cut}.\\[3mm]
+If all six pairs were unresolved, this pool resolves four pairs. $AB$ and $CD$ remain unresolved.
+\end{columns}
+\claim{A crossing edge means one specimen is in the pool and the other is out. Their new signature bits differ.}
+\end{frame}
+
+\begin{frame}{Maximum Cut and the extra pooling constraints}
+\begin{columns}[T]\column{.47\textwidth}
+\textbf{Ordinary Maximum Cut}\par\vspace{3mm}
+Choose a division that maximizes the number of crossing edges.\\[3mm]
+For $K_4$, a $2+2$ split cuts four edges. A $1+3$ split cuts three.
+\column{.47\textwidth}
+\textbf{Our next-pool problem}\par\vspace{3mm}
+Choose the inside side $P$ to maximize unresolved pairs separated.\\[3mm]
+Also require $|P|\leq T$ and every pair in $P$ to be compatible. Ordinary Maximum Cut ignores these restrictions.
+\end{columns}
+\claim{The published search uses Maximum Cut as an initial guess, then searches for a feasible compatible pool.}
+\source{A simple MaxCut initialization guarantees at least half of the unconstrained optimum cut. Subsequent compatibility/capacity changes prevent transferring that factor to final pool count.}
+\end{frame}
+
+\begin{frame}{The published greedy pool-design algorithm}
 \begin{columns}[T]
 \column{.58\textwidth}
 \textbf{Input:} $G$, capacity $T$, specimens $V$\\[2mm]
@@ -117,7 +202,7 @@ After pool $\{A,B\}$, the four cross-pairs are separated. Only $AB$ and $CD$ rem
 \item $H\gets K_{|V|}$, $\mathcal P\gets\varnothing$.
 \item \textbf{While} $E(H)\ne\varnothing$:
 \begin{enumerate}
-\item $P\gets\mathrm{OCBGRP}(G,H,T)$.
+\item $P\gets\mathrm{PoolSearch}(G,H,T)$.
 \item Require $P$ to be a clique, $|P|\leq T$ and $c_H(P)>0$.
 \item $\mathcal P\gets\mathcal P\cup\{P\}$.
 \item Delete $uv$ from $H$ if $|P\cap\{u,v\}|=1$.
@@ -126,7 +211,7 @@ After pool $\{A,B\}$, the four cross-pairs are separated. Only $AB$ and $CD$ rem
 \item Validate all constraints and return $\mathcal P$.
 \end{enumerate}
 \column{.36\textwidth}
-\textbf{Next-pool objective}
+\textbf{Pairs separated by a pool}
 \[
 c_H(P)=|\delta_H(P)|
 \]
@@ -141,7 +226,37 @@ c_H(P)=|\delta_H(P)|
 \source{Chapter sections 3.2--3.3. Pseudocode reflects our executable interpretation with progress checks and bounded-search safeguards.}
 \end{frame}
 
-\begin{frame}{OCBGRP: the chapter-based tabu-search subroutine}
+\begin{frame}{A complete greedy run on four specimens}
+Assume complete compatibility and capacity $T=2$.
+\par\vspace{4mm}\centering
+\begin{tabular}{clcl}\toprule
+Step & Selected pool & Pairs resolved now & Pairs still unresolved\\\midrule
+0 & none & 0 & $AB,AC,AD,BC,BD,CD$\\
+1 & $\{A,B\}$ & 4 & $AB,CD$\\
+2 & $\{A,C\}$ & 2 & none\\
+3 & $\{D\}$ & coverage repair & none\\\bottomrule
+\end{tabular}
+\par\vspace{5mm}\raggedright
+After step 2: $A=11$, $B=10$, $C=01$, $D=00$. All signatures differ, but $D$ never appears.\\[3mm]
+The final singleton gives $A=110$, $B=100$, $C=010$, $D=001$.
+\claim{Pair separation alone can leave one all-zero signature. Coverage repair completes the valid design.}
+\end{frame}
+
+\begin{frame}{Local search and tabu memory}
+\begin{columns}[T]\column{.47\textwidth}
+\textbf{A local move}\par\vspace{3mm}
+Flip one specimen's membership: add it to the current candidate pool or remove it.\\[3mm]
+Compute the change in the search objective. Prefer an improving move among currently allowed flips.
+\column{.47\textwidth}
+\textbf{Why remember recent moves?}\par\vspace{3mm}
+A search can return repeatedly to the same candidate. A tabu rule temporarily blocks a recently undone flip.\\[3mm]
+An undo stack lets the search backtrack. Several initial states and tenure retries explore alternatives.
+\end{columns}
+\claim{Tabu search is a heuristic search strategy. It does not certify that the best pool or full design is optimal.}
+\source{Explanation of the OCBGRP search used in our published-algorithm reproduction. Our implementation includes explicit cycle and iteration bounds.}
+\end{frame}
+
+\begin{frame}{How the published algorithm searches for one pool}
 \small
 \begin{columns}[T]
 \column{.57\textwidth}
@@ -167,7 +282,48 @@ Cycle detection, feasible-state recording and a positive singleton fallback.
 \source{Our design.py implements chapter equations 3.5 and 3.8--3.9. Search bounds and fallback are implementation interpretations, not claims of verbatim reproduction.}
 \end{frame}
 
-\begin{frame}{Extension 1: exact next-pool selection on structured graphs}
+\begin{frame}{Our changes target the same decision: which pool comes next?}
+\centering\begin{tabular}{p{3.0cm}p{4.6cm}p{5.2cm}}\toprule
+Method & Decision rule & Reason to investigate it\\\midrule
+Published baseline & Search for a large compatible cut & Established reference algorithm\\[2mm]
+Structure-aware & Solve the next cut exactly on supported graph families & Avoid repeated vertex-flip search\\[2mm]
+Information gain & Maximize identity information revealed & Favor useful splits across ambiguity groups\\[2mm]
+LP-guided & Use global requirement weights to generate pools & Reconsider the collection beyond one greedy choice\\\bottomrule
+\end{tabular}
+\par\vspace{5mm}\raggedright
+Every method retains compatibility, capacity, coverage and distinct signatures. The same recovery implementation evaluates all resulting designs.
+\end{frame}
+
+\begin{frame}{Identical signatures form groups of unresolved specimens}
+\begin{columns}[c]\column{.47\textwidth}
+\centering\begin{tabular}{lc}\toprule
+Specimen & Signature so far\\\midrule
+A & 10\\ B & 10\\ C & 10\\ D & 10\\ E & 01\\ F & 01\\\bottomrule
+\end{tabular}
+\column{.47\textwidth}
+$B_1=\{A,B,C,D\}$ and $B_2=\{E,F\}$.\\[3mm]
+Within a group, every pair remains unresolved. Between groups, signatures already differ.\\[3mm]
+The unresolved graph is therefore a collection of separate complete subgraphs, one per group.
+\end{columns}
+\claim{A new pool splits each group into selected and unselected specimens. We can count its benefit group by group.}
+\end{frame}
+
+\begin{frame}{Why does selecting $a$ of $s$ specimens separate $a(s-a)$ pairs?}
+\begin{columns}[c]\column{.52\textwidth}
+\centering\begin{tikzpicture}
+\foreach \v/\x/\y in {A/0/2,B/0/.7,C/3/2,D/3/.7}{\node[vertex] (\v) at (\x,\y) {\v};}
+\foreach \u/\v in {A/C,A/D,B/C,B/D}{\draw[thick,ppOrange] (\u)--(\v);}
+\node at (0,2.8) {$a=2$ selected};\node at (3,2.8) {$s-a=2$ unselected};
+\end{tikzpicture}
+\column{.44\textwidth}
+Each selected specimen separates from every unselected specimen.\\[3mm]
+There are $a$ choices on one side and $s-a$ on the other. Thus the count is $a(s-a)$.\\[3mm]
+For $s=4$, rewards for $a=0,1,2,3,4$ are $0,3,4,3,0$.
+\end{columns}
+\claim{Marginal rewards decrease: $3,1,-1,-3$. This is the structure our allocation algorithm exploits.}
+\end{frame}
+
+\begin{frame}{Our first method: exploit groups with identical signatures}
 Specimens with identical current signatures form ambiguity classes $B_j$, of size $s_j$.
 \[
 \text{Select }a_j\text{ specimens from }B_j
@@ -183,7 +339,7 @@ The next marginal gain is $s_j-2a_j-1$. Repeatedly choose the largest positive a
 \source{Our derivation. Threshold compatibility gives a unit interval graph with at most n maximal cliques. Arbitrary graphs may have exponentially many maximal cliques.}
 \end{frame}
 
-\begin{frame}{Worked greedy step: marginal gains avoid subset enumeration}
+\begin{frame}{Worked example: choosing the next pool}
 \begin{columns}[T]
 \column{.48\textwidth}
 \textbf{Current ambiguity classes}\\[2mm]
@@ -208,7 +364,7 @@ Unresolved pairs fall from $\binom42+\binom22=7$ to $1+1=2$.
 \claim{The oracle is exact for this next step. Later greedy choices can still miss the globally best design.}
 \end{frame}
 
-\begin{frame}{Structural oracle: detailed selection procedure}
+\begin{frame}{Our selection algorithm, step by step}
 \begin{columns}[T]
 \column{.60\textwidth}
 \begin{enumerate}
@@ -233,7 +389,24 @@ Every feasible pool must lie inside a supplied region. Complete graphs need one 
 \source{research\_design.py: region\_oracle and structured\_gpda. Entropy uses the same procedure with entropy marginal rewards. Arbitrary-graph region enumeration can be exponential.}
 \end{frame}
 
-\begin{frame}{Extension 2: information gain changes the greedy score}
+
+
+\begin{frame}{Information gain rewards balanced identification splits}
+Consider a currently unresolved group of eight specimens.
+\par\vspace{4mm}\centering
+\begin{tabular}{lcc}\toprule
+Split & Binary entropy per specimen & Interpretation\\\midrule
+$1+7$ & $H_2(1/8)\approx0.544$ bits & Most specimens give the same outcome\\
+$4+4$ & $H_2(1/2)=1$ bit & The outcome halves the possibilities\\\bottomrule
+\end{tabular}
+\par\vspace{5mm}\raggedright
+Entropy measures how much the pool-membership outcome reveals about identity. We sum each group's entropy weighted by its size.\\[3mm]
+Capacity and compatibility can prevent perfectly balanced splits. The method chooses the highest information score among feasible pools.
+\claim{The hypothesis concerns identity information. Biological sequence recovery can still behave differently.}
+\source{Motivation from Caianiello and Sabetta, Entropy-based Improved Approximation for Test Cover.}
+\end{frame}
+
+\begin{frame}{Our second method: choose the most informative pool}
 Replace the number of separated pairs with conditional entropy gain:
 \[
 \max\sum_j s_j H_2\!\left(\frac{a_j}{s_j}\right),\qquad
@@ -248,14 +421,29 @@ H_2(p)=-p\log_2p-(1-p)\log_2(1-p).
 \source{Adaptation inspired by Caianiello and Sabetta, Entropy-based Improved Approximation for Test Cover, TRCS 001/2013. Our implementation retains compatibility and coverage repair.}
 \end{frame}
 
-\begin{frame}{Extension 3: LP-guided compatible pool generation}
+\begin{frame}{The LP model covers identification requirements}
+\begin{columns}[T]\column{.48\textwidth}
+\textbf{Rows are requirements}\par\vspace{3mm}
+One row per specimen: appear at least once.\\[3mm]
+One row per pair: some chosen pool contains exactly one endpoint.\\[3mm]
+For $n=101$, there are $101+\binom{101}{2}=5,151$ rows.
+\column{.48\textwidth}
+\textbf{Columns are feasible pools}\par\vspace{3mm}
+A column marks which requirements that pool satisfies.\\[3mm]
+An integer variable $x_P=1$ selects pool $P$. Relaxing it to a nonnegative fraction creates a linear program (LP).\\[3mm]
+The full LP would require too many pool columns to enumerate directly.
+\end{columns}
+\claim{Column generation starts with a small candidate family and searches for useful additional columns.}
+\end{frame}
+
+\begin{frame}{Our third method: improve a collection of candidate pools}
 Let $\mathcal F$ contain every capacity-feasible clique. Requirements $r$ represent specimen coverage and pair separation.
 \[
 \min\sum_{P\in\mathcal F}x_P\quad
 \text{s.t. }\sum_{P:\,P\text{ satisfies }r}x_P\geq1,\quad x_P\in\{0,1\}.
 \]
 \begin{enumerate}
-\item Start with chapter pools and singletons. Solve a restricted LP relaxation.
+\item Start with baseline pools and singletons. Solve a restricted LP relaxation.
 \item Use dual weights to search for useful compatible pools.
 \item Add columns and solve the restricted integer model. Keep the better feasible incumbent.
 \end{enumerate}
@@ -263,7 +451,20 @@ Let $\mathcal F$ contain every capacity-feasible clique. Requirements $r$ repres
 \source{Luebbecke and Desrosiers, Selected Topics in Column Generation, Operations Research (2005), DOI: 10.1287/opre.1050.0234. Four pricing starts, at most 30 rounds.}
 \end{frame}
 
-\begin{frame}{Recovery pipeline and the boundary of the experiment}
+\begin{frame}{LP-guided search: what the implementation actually does}
+\begin{enumerate}
+\item Initialize candidates with the baseline design and all singleton pools.
+\item Solve the LP over these candidates. Read its dual weights, which express the value of satisfying each requirement.
+\item Search for a compatible pool whose total requirement weight exceeds its unit cost. Use feasible add/remove/swap moves.
+\item Add useful new pools and repeat for at most 30 rounds.
+\item Solve an integer model over the generated candidates, allowing 10 seconds.
+\item Validate the returned design. Keep the better of it and the original baseline.
+\end{enumerate}
+\claim{The restricted LP value is not a lower bound for the full candidate family. Heuristic pricing does not certify global optimality.}
+\source{Our implementation uses four pricing starts, at most 50 improving moves per start. Optional SciPy/HiGHS solver.}
+\end{frame}
+
+\begin{frame}{How we recover the sources of pooled sequences}
 \centering\begin{tikzpicture}[node distance=8mm]
 \node[flow,text width=2.5cm] (v) {Public HCV variants\\and frequencies};
 \node[flow,text width=2.5cm,right=of v] (d) {Known pool design\\plus observation sampler};
@@ -280,7 +481,7 @@ Let $\mathcal F$ contain every capacity-feasible clique. Requirements $r$ repres
 \source{The algorithm never receives source labels. No physical pooling experiment or new sequencing-error model. Recovery implementation remains unchanged across the four designs.}
 \end{frame}
 
-\begin{frame}{Public dataset and matched recovery protocol}
+\begin{frame}{Public HCV data and experimental setup}
 \begin{columns}[T]
 \column{.47\textwidth}
 \textbf{All available specimen files}\par\vspace{3mm}
@@ -303,7 +504,7 @@ Truth labels support scoring only. No new sequencing-error simulation.
 \begin{columns}[c]
 \column{.62\textwidth}
 \begin{tikzpicture}\begin{axis}[width=9cm,height=5.3cm,xlabel={Capacity $T$},ylabel={Number of pools},xtick={4,15,25,35},xmin=2,xmax=37,ymin=0,ymax=48,grid=major,legend style={font=\tiny,at={(.97,.97)},anchor=north east},tick label style={font=\small}]
-\addplot[ppOrange,thick,mark=*] coordinates {(4,44)(15,16)(25,12)(35,10)};\addlegendentry{Chapter}
+\addplot[ppOrange,thick,mark=*] coordinates {(4,44)(15,16)(25,12)(35,10)};\addlegendentry{Baseline}
 \addplot[ppBlue,dashed,thick,mark=square] coordinates {(4,44)(15,16)(25,12)(35,10)};\addlegendentry{Structure}
 \addplot[ppPurple,thick,mark=triangle*] coordinates {(4,42)(15,16)(25,12)(35,10)};\addlegendentry{Entropy}
 \addplot[ppGreen,dashed,thick,mark=diamond] coordinates {(4,43)(15,16)(25,12)(35,10)};\addlegendentry{LP-guided}
@@ -311,7 +512,7 @@ Truth labels support scoring only. No new sequencing-error simulation.
 \end{axis}\end{tikzpicture}
 \column{.32\textwidth}
 \textbf{At $T=4$}\\[3mm]
-Chapter: 44 pools\\
+Baseline: 44 pools\\
 Structure: 44\\
 Entropy: \textcolor{ppPurple}{\textbf{42}}\\
 LP-guided: 43\\[4mm]
@@ -335,7 +536,7 @@ At larger capacities, all methods tie.
 \small
 \begin{tabular}{lrr}\toprule
 Method & Accuracy & Recall\\\midrule
-\textcolor{ppOrange}{Chapter}&95.37&95.09\\
+\textcolor{ppOrange}{Baseline}&95.37&95.09\\
 \textcolor{ppBlue}{Structure}&96.84&96.29\\
 \textcolor{ppPurple}{Entropy}&94.21&93.65\\
 \textcolor{ppGreen}{LP-guided}&95.06&94.00\\\bottomrule
@@ -349,7 +550,7 @@ Structure has the highest mean recall at the same pool count. Entropy uses two f
 \begin{frame}{Sensitivity to modeled compatibility restrictions}
 \centering
 \begin{tikzpicture}\begin{axis}[ybar,bar width=9pt,width=10cm,height=3.6cm,ymin=18,ymax=25,ylabel={Pools},symbolic x coords={31,37,41},xtick=data,xlabel={Simulated metadata seed},legend style={font=\tiny,at={(1.02,1)},anchor=north west},tick label style={font=\small}]
-\addplot[fill=ppOrange,draw=ppOrange] coordinates {(31,24)(37,22)(41,22)};\addlegendentry{Chapter}
+\addplot[fill=ppOrange,draw=ppOrange] coordinates {(31,24)(37,22)(41,22)};\addlegendentry{Baseline}
 \addplot[fill=ppBlue,draw=ppBlue] coordinates {(31,22)(37,21)(41,23)};\addlegendentry{Structure}
 \addplot[fill=ppPurple,draw=ppPurple] coordinates {(31,22)(37,20)(41,23)};\addlegendentry{Entropy}
 \addplot[fill=ppGreen,draw=ppGreen] coordinates {(31,23)(37,22)(41,22)};\addlegendentry{LP-guided}
@@ -361,11 +562,36 @@ Same 101 public specimen IDs, capacity $T=15$. Generate integer titers in $1,\ld
 \source{Synthetic compatibility metadata following the chapter's titer scenario. These values are not measured patient titers. Design-only sensitivity analysis.}
 \end{frame}
 
-\begin{frame}{Approximation quality: guarantees and instance bounds}
+\begin{frame}{What is an approximation ratio?}
+Let $\mathrm{OPT}(I)$ be the fewest feasible pools for instance $I$, and $m_A(I)$ the number returned by algorithm $A$.
+\[
+\frac{m_A(I)}{\mathrm{OPT}(I)}\geq1.
+\]
+A minimization algorithm is a $\rho$-approximation if it runs in polynomial time and guarantees this ratio is at most $\rho$ for every instance in its stated class.
+\par\vspace{4mm}
+If a method returns 42 pools and a valid lower bound proves $\mathrm{OPT}\geq41$, then its ratio on that instance is at most $42/41$.
+\claim{An observed improvement over a baseline and a worst-case approximation theorem answer different questions.}
+\end{frame}
+
+\begin{frame}{A lower bound from distinct specimen signatures}
+With $m$ pools, a specimen has a nonzero binary signature of length $m$. All $n$ signatures must differ.\\[3mm]
+Each 1 means one specimen-pool membership. Capacity implies that the total number of 1s is at most $mT$.
+\par\vspace{4mm}
+For $n=101$ and $T=4$:
+\begin{itemize}
+\item At $m=40$, the 101 lightest distinct nonzero signatures have total weight $40+2(61)=162$.
+\item Available capacity is only $40\times4=160$. Therefore 40 pools cannot suffice. Smaller designs cannot suffice either.
+\item Hence $\mathrm{OPT}\geq41$. Our entropy design uses 42 pools.
+\end{itemize}
+\claim{This supplies a certificate for the modeled instance without computing its exact optimum.}
+\source{signature\_lower\_bound in our implementation. At 41 pools the necessary weight condition passes, but it does not itself construct a design or prove OPT=41.}
+\end{frame}
+
+\begin{frame}{How close are our designs to the optimum?}
 \small
 \begin{tabular}{p{3.1cm}p{10.3cm}}\toprule
 Method & Claim supported here\\\midrule
-Chapter reproduction & No end-to-end approximation ratio established. MaxCut's internal factor does not imply a pool-count ratio.\\[2mm]
+Published baseline & No end-to-end approximation ratio established. MaxCut's internal factor does not imply a pool-count ratio.\\[2mm]
 Structure-aware & With a complete region family, exact greedy pair selection gives $m\leq H_M\,\mathrm{OPT}_{\mathrm{VSPD}}+1$, $M=\binom n2$, $n\geq2$. Efficient oracle here exploits graph structure.\\[2mm]
 Entropy / LP-guided & Related theory motivates the algorithms. We establish no new universal constant ratio for these implementations.\\\bottomrule
 \end{tabular}
@@ -377,7 +603,7 @@ For the main $T=4$ instance, a signature lower bound gives $\mathrm{OPT}\geq41$.
 \source{Instance-specific certified upper bound on the ratio. Exact OPT is unknown. It is not a universal 1.0244-approximation theorem. $H_M$ is the harmonic number.}
 \end{frame}
 
-\begin{frame}{Implementation, reproduction and limitations}
+\begin{frame}{Implementation and limits of the study}
 \begin{columns}[T]
 \column{.47\textwidth}
 \textbf{Implementation}\par\vspace{3mm}
@@ -395,7 +621,7 @@ Bounded tabu search and recovery interpretations prevent a claim of verbatim cha
 
 \begin{frame}{Conclusions}
 \begin{enumerate}
-\item The chapter's clique-cut formulation gives a useful baseline for compatible pool design.
+\item The published clique-cut formulation gives a useful baseline for compatible pool design.
 \item Ambiguity classes and structured compatibility enable exact next-pool selection without enumerating every pool subset.
 \item Information gain reduces the main instance from 44 to 42 pools. Recovery recall falls from 95.09\% to 93.65\%.
 \item Structure-aware selection retains 44 pools and raises recall to 96.29\% in this experiment.
@@ -409,7 +635,7 @@ Bounded tabu search and recovery interpretations prevent a claim of verbatim cha
 \centering
 \begin{tabular}{lrr}\toprule
 Method, $T=4$ & Memberships & Design time (s)\\\midrule
-Chapter&173&27.1344\\
+Baseline&173&27.1344\\
 Structure-aware&172&0.0044\\
 Information gain&164&0.0035\\
 LP-guided&172&40.3228\\\bottomrule
