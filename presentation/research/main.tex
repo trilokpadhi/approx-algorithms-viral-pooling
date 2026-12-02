@@ -1,0 +1,303 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{booktabs,amsmath,amssymb,pgfplots}
+\pgfplotsset{compat=1.18}
+\usefonttheme{professionalfonts}
+\definecolor{ppBlue}{HTML}{3D85C6}
+\definecolor{ppOrange}{HTML}{E69138}
+\definecolor{ppPurple}{HTML}{8E7CC3}
+\definecolor{ppGreen}{HTML}{6AA84F}
+\definecolor{ppText}{HTML}{1A1A1A}
+\setbeamercolor{normal text}{fg=ppText,bg=white}
+\setbeamercolor{structure}{fg=ppBlue}
+\setbeamercolor{block title}{fg=ppBlue,bg=white}
+\setbeamercolor{block body}{bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamerfont{frametitle}{size=\fontsize{16}{19}\selectfont,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par\vspace{2mm}}
+\setbeamertemplate{footline}{\hspace{8mm}\tiny\color{gray}Approximation Algorithms\hfill Viral Sample Pooling\hfill\insertframenumber\hspace{8mm}\vspace{3mm}}
+\newcommand{\source}[1]{\par\vfill{\tiny\color{gray}#1}}
+\newcommand{\claim}[1]{\par\vspace{3mm}{\color{ppBlue}\bfseries #1}}
+\title{Compatibility-Aware Viral Sample Pooling}
+\subtitle{Chapter reproduction and three pool-design extensions}
+\author{Trilok Padhi\enspace (02716700)\\Mark Grinshpon\enspace (Panther ID: TBD)}
+\date{Approximation Algorithms Course Project}
+\begin{document}
+\begin{frame}[plain]
+\vspace{10mm}{\color{ppBlue}\small APPROXIMATION ALGORITHMS}\par\vspace{6mm}
+{\LARGE\bfseries Compatibility-Aware\\[2mm] Viral Sample Pooling}\par\vspace{5mm}
+{\large Chapter reproduction and three pool-design extensions}\par\vspace{7mm}
+Trilok Padhi (02716700)\\[2mm]Mark Grinshpon (Panther ID: TBD)
+\par\vspace{5mm}\small Full public HCV cohort: 101 specimens, 1,586 sequence entries
+\end{frame}
+
+\begin{frame}{Motivation and research question}
+\begin{columns}[T]
+\column{.47\textwidth}
+\textbf{Sequencing preparations cost resources}
+\begin{itemize}
+\item A specimen is one source sample.
+\item A pool mixes portions from several specimens.
+\item Overlapping pools provide different membership signatures.
+\end{itemize}
+\column{.47\textwidth}
+\textbf{Our optimization question}
+\begin{itemize}
+\item How few pools can distinguish every specimen?
+\item Which compatible pool should the algorithm select next?
+\item How does the resulting design affect recovery?
+\end{itemize}
+\end{columns}
+\claim{Pool count is the optimization objective. Recovery quality is a separate empirical outcome.}
+\source{Primary specification: Skums et al., Pooling Strategy for Massive Viral Sequencing, chapter 3. DOI: 10.1002/9781119272182.ch3.}
+\end{frame}
+
+\begin{frame}{Overlapping pools encode specimen identities}
+\begin{columns}[c]
+\column{.43\textwidth}
+\centering
+\begin{tabular}{lccc}\toprule
+Specimen & Pool 1 & Pool 2 & Pool 3\\\midrule
+A &1&1&0\\ B&1&0&1\\ C&0&1&1\\ D&0&0&1\\\bottomrule
+\end{tabular}
+\column{.51\textwidth}
+\textbf{Example with capacity $T=3$}\\[3mm]
+$P_1=\{A,B\}$, $P_2=\{A,C\}$, $P_3=\{B,C,D\}$.\\[3mm]
+Every specimen appears at least once. Each pair has different membership vectors.\\[3mm]
+Recovery uses the known design and pooled sequence observations to infer specimen sources.
+\end{columns}
+\claim{Distinct signatures support identification under the model. They do not guarantee perfect recovery with shared variants or missing observations.}
+\source{Illustrative design assumes complete compatibility. The experiment uses simulated observations from real reconstructed HCV variants.}
+\end{frame}
+
+\begin{frame}{Viral Sample Pooling Design: formal model}
+Input: specimens $V$, compatibility graph $G=(V,E)$ and capacity $T$.
+\[
+\min_{\mathcal P=\{P_1,\ldots,P_m\}} m
+\]
+\begin{align*}
+\bigcup_{i=1}^mP_i&=V &&\text{specimen coverage}\\
+1\leq |P_i|&\leq T &&\text{capacity}\\
+G[P_i]&\text{ is complete} &&\text{compatible mixtures}\\
+\forall u\ne v,\ \exists i:\ |P_i\cap\{u,v\}|&=1 &&\text{distinct signatures}
+\end{align*}
+\claim{All constraints must hold. We do not relax distinguishability to reduce pool count.}
+\source{Skums et al., chapter 3, VSPD formulation. NP-hard optimization motivates feasible heuristic designs.}
+\end{frame}
+
+\begin{frame}{Two graphs with different roles}
+\begin{columns}[T]
+\column{.47\textwidth}
+\textbf{Compatibility graph $G$}\par\vspace{3mm}
+An edge means two specimens may share a pool. Every candidate pool must be a clique.\\[3mm]
+The chapter models restrictions using titer differences and epidemiological information.
+\column{.47\textwidth}
+\textbf{Unresolved-pair graph $H$}\par\vspace{3mm}
+An edge means the current design has not separated that specimen pair.\\[3mm]
+Initially $H=K_n$. Selecting pool $P$ removes edges with exactly one endpoint in $P$.
+\end{columns}
+\claim{The public FASTA deposit supplies no specimen-linked compatibility metadata. Main experiment: assume complete $G$.}
+\source{Skums et al., chapter 3, GPDA and titer scenarios. Variant frequencies within a specimen are not viral titers.}
+\end{frame}
+
+\begin{frame}{Chapter baseline: greedy compatible clique cuts}
+\begin{enumerate}
+\item Initialize the unresolved graph $H$ with every specimen pair.
+\item Search for a clique $P$ of $G$, with $|P|\leq T$, that cuts many edges of $H$.
+\item OCBGRP uses MaxCut initialization and tabu/undo search with capacity handling.
+\item Add $P$ to the design and remove the separated pairs from $H$.
+\item Repeat until no unresolved pairs remain. Repair any uncovered specimen.
+\end{enumerate}
+\claim{The expensive step is selecting a good feasible next pool. Our extensions target this step.}
+\source{Baseline: our executable interpretation of chapter GPDA/OCBGRP, not the authors' original software. Safeguards include cycle bounds, feasible-state recording and singleton fallback. Chapter sections 3.2--3.3.}
+\end{frame}
+
+\begin{frame}{Extension 1: exact next-pool selection on structured graphs}
+Specimens with identical current signatures form ambiguity classes $B_j$, of size $s_j$.
+\[
+\text{Select }a_j\text{ specimens from }B_j
+\quad\Longrightarrow\quad a_j(s_j-a_j)\text{ newly separated pairs.}
+\]
+Within a compatible maximal clique $C$, solve
+\[
+\max\sum_j a_j(s_j-a_j),\qquad
+0\leq a_j\leq |C\cap B_j|,\quad\sum_j a_j\leq T.
+\]
+The next marginal gain is $s_j-2a_j-1$. Repeatedly choose the largest positive available gain. Then compare all maximal-clique regions.
+\claim{Exact next-pool oracle for complete or titer-threshold graphs. The outer design remains greedy.}
+\source{Our derivation. Threshold compatibility gives a unit interval graph with at most n maximal cliques. Arbitrary graphs may have exponentially many maximal cliques.}
+\end{frame}
+
+\begin{frame}{Extension 2: information gain changes the greedy score}
+Replace the number of separated pairs with conditional entropy gain:
+\[
+\max\sum_j s_j H_2\!\left(\frac{a_j}{s_j}\right),\qquad
+H_2(p)=-p\log_2p-(1-p)\log_2(1-p).
+\]
+\begin{itemize}
+\item A balanced split reveals more information about a specimen's identity.
+\item Concave marginal allocation again solves the score exactly within each compatible region.
+\item Capacity and clique feasibility remain mandatory.
+\end{itemize}
+\claim{Hypothesis: information gain can reduce the number of greedy selections. It does not directly optimize recovery accuracy.}
+\source{Adaptation inspired by Caianiello and Sabetta, Entropy-based Improved Approximation for Test Cover, TRCS 001/2013. Our implementation retains compatibility and coverage repair.}
+\end{frame}
+
+\begin{frame}{Extension 3: LP-guided compatible pool generation}
+Let $\mathcal F$ contain every capacity-feasible clique. Requirements $r$ represent specimen coverage and pair separation.
+\[
+\min\sum_{P\in\mathcal F}x_P\quad
+\text{s.t. }\sum_{P:\,P\text{ satisfies }r}x_P\geq1,\quad x_P\in\{0,1\}.
+\]
+\begin{enumerate}
+\item Start with chapter pools and singletons. Solve a restricted LP relaxation.
+\item Use dual weights to search for useful compatible pools.
+\item Add columns and solve the restricted integer model. Keep the better feasible incumbent.
+\end{enumerate}
+\claim{Heuristic pricing and a 10-second restricted integer solve limit optimality claims.}
+\source{Luebbecke and Desrosiers, Selected Topics in Column Generation, Operations Research (2005), DOI: 10.1287/opre.1050.0234. Four pricing starts, at most 30 rounds.}
+\end{frame}
+
+\begin{frame}{Public dataset and matched recovery protocol}
+\begin{columns}[T]
+\column{.47\textwidth}
+\textbf{All available specimen files}\par\vspace{3mm}
+101 specimens\\
+1,586 source sequence entries\\
+1,544 distinct aligned strings\\
+221 alignment columns\\
+167--179 bases without gaps\\[3mm]
+HCV HVR1 reconstructed variants. Genotype groups: 57 genotype 1, 44 genotype 3.
+\column{.47\textwidth}
+\textbf{Controlled comparison}\par\vspace{3mm}
+13,840 simulated observations per method per seed. Seeds 91--93.\\[3mm]
+Identical source multisets across methods, checked by hashes. Same PD/GI/kGEM recovery implementation.\\[3mm]
+Truth labels support scoring only. No new sequencing-error simulation.
+\end{columns}
+\source{Caraballo Cortes, Zenodo deposit, DOI: 10.5281/zenodo.3266795. Related study: Janiak et al. (2019), DOI: 10.1038/s41598-019-49258-y. Two headerless single-sequence files account for entries beyond 1,584 FASTA headers.}
+\end{frame}
+
+\begin{frame}{Pool counts improve only at the tightest capacity}
+\centering
+\begin{tabular}{r r r r r r}\toprule
+Capacity $T$ & Chapter & Structure & Entropy & LP-guided & Lower bound\\\midrule
+4 &44&44&\textcolor{ppBlue}{\textbf{42}}&43&41\\
+15&16&16&16&16&14\\
+25&12&12&12&12&10\\
+35&10&10&10&10&8\\\bottomrule
+\end{tabular}
+\par\vspace{7mm}\raggedright
+At $T=4$, entropy reduces pools by \textbf{4.55\%}. LP-guided reduces pools by \textbf{2.27\%}. Structure-aware ties the baseline.\\[3mm]
+All designs pass coverage, capacity, compatibility and distinct-signature checks.
+\source{Saved full-cohort design comparison. Assumed complete compatibility, n=101. Lower bound uses distinct nonzero signature weights and capacity. One design per method/capacity.}
+\end{frame}
+
+\begin{frame}{Fewer pools can reduce recovery quality}
+\begin{columns}[c]
+\column{.52\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=7.4cm,height=4.9cm,xlabel={Number of pools},ylabel={Mean input recall (\%)},xmin=41.5,xmax=44.7,ymin=93,ymax=97,xtick={42,43,44},grid=major,tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[only marks,mark=*,mark size=3pt,color=ppOrange] coordinates {(44,95.09)};
+\addplot[only marks,mark=square*,mark size=3pt,color=ppBlue] coordinates {(44,96.29)};
+\addplot[only marks,mark=triangle*,mark size=3.5pt,color=ppPurple] coordinates {(42,93.65)};
+\addplot[only marks,mark=diamond*,mark size=3.5pt,color=ppGreen] coordinates {(43,94.00)};
+\end{axis}\end{tikzpicture}
+\column{.45\textwidth}
+\small
+\begin{tabular}{lrr}\toprule
+Method & Accuracy & Recall\\\midrule
+\textcolor{ppOrange}{Chapter}&95.37&95.09\\
+\textcolor{ppBlue}{Structure}&96.84&96.29\\
+\textcolor{ppPurple}{Entropy}&94.21&93.65\\
+\textcolor{ppGreen}{LP-guided}&95.06&94.00\\\bottomrule
+\end{tabular}
+\par\vspace{4mm}
+Structure has the highest mean recall at the same pool count. Entropy uses two fewer pools with lower recall.
+\end{columns}
+\source{T=4, mean of three matched-budget seeds. Accuracy = correct predicted entries / predicted entries. Recall = correct recovered observations / input observations. Percent units.}
+\end{frame}
+
+\begin{frame}{Sensitivity to modeled compatibility restrictions}
+\centering
+\begin{tabular}{rrrrr}\toprule
+Metadata seed & Chapter & Structure & Entropy & LP-guided\\\midrule
+31&24&22&22&23\\
+37&22&21&20&22\\
+41&22&23&23&22\\\bottomrule
+\end{tabular}
+\par\vspace{5mm}\raggedright
+Same 101 public specimen IDs, capacity $T=15$. Generate integer titers in $1,\ldots,20$. Add edge $uv$ when $|t_u-t_v|\leq4$.\\[3mm]
+\textbf{Seed 41 is a counterexample:} structure and entropy use more pools than the baseline.
+\claim{Graph structure enables exact local search without guaranteeing a better final greedy design.}
+\source{Synthetic compatibility metadata following the chapter's titer scenario. These values are not measured patient titers. Design-only sensitivity analysis.}
+\end{frame}
+
+\begin{frame}{Approximation quality: guarantees and instance bounds}
+\small
+\begin{tabular}{p{3.1cm}p{10.3cm}}\toprule
+Method & Claim supported here\\\midrule
+Chapter reproduction & No end-to-end approximation ratio established. MaxCut's internal factor does not imply a pool-count ratio.\\[2mm]
+Structure-aware & With a complete region family, exact greedy pair selection gives $m\leq H_M\,\mathrm{OPT}_{\mathrm{VSPD}}+1$, $M=\binom n2$, $n\geq2$. Efficient oracle here exploits graph structure.\\[2mm]
+Entropy / LP-guided & Related theory motivates the algorithms. We establish no new universal constant ratio for these implementations.\\\bottomrule
+\end{tabular}
+\par\vspace{4mm}
+For the main $T=4$ instance, a signature lower bound gives $\mathrm{OPT}\geq41$. Entropy uses 42 pools, hence
+\[
+\frac{42}{\mathrm{OPT}}\leq\frac{42}{41}=1.0244.
+\]
+\source{Instance-specific certified upper bound on the ratio. Exact OPT is unknown. It is not a universal 1.0244-approximation theorem. $H_M$ is the harmonic number.}
+\end{frame}
+
+\begin{frame}{Implementation, reproduction and limitations}
+\begin{columns}[T]
+\column{.47\textwidth}
+\textbf{Implementation}\par\vspace{3mm}
+Python package with chapter-based GPDA, PD/GI and kGEM. SciPy/HiGHS supports the optional LP extension.\\[3mm]
+37 publication-snapshot tests passed, including exhaustive small-instance oracle checks and design validation.\\[3mm]
+Saved JSON includes designs, parameters and per-seed recovery metrics.
+\column{.47\textwidth}
+\textbf{Limits on interpretation}\par\vspace{3mm}
+Main compatibility is assumed. Observations come from simulation over real variants.\\[3mm]
+Three seeds resample one cohort. No clinical validation or measured laboratory cost.\\[3mm]
+Bounded tabu search and recovery interpretations prevent a claim of verbatim chapter reproduction.
+\end{columns}
+\source{Repository: github.com/trilokpadhi/approx-algorithms-viral-pooling. Research comparison and methodology documents provide exact protocol and differences.}
+\end{frame}
+
+\begin{frame}{Conclusions}
+\begin{enumerate}
+\item The chapter's clique-cut formulation gives a useful baseline for compatible pool design.
+\item Ambiguity classes and structured compatibility enable exact next-pool selection without enumerating every pool subset.
+\item Information gain reduces the main instance from 44 to 42 pools. Recovery recall falls from 95.09\% to 93.65\%.
+\item Structure-aware selection retains 44 pools and raises recall to 96.29\% in this experiment.
+\end{enumerate}
+\claim{Our contribution is a comparison of local selection rules, with explicit feasibility checks and approximation limits.}
+\par\vspace{4mm}Next: independent cohorts, measured compatibility metadata and a larger recovery study.
+\end{frame}
+
+\appendix
+\begin{frame}{Backup: local runtime and search work}
+\centering
+\begin{tabular}{lrr}\toprule
+Method, $T=4$ & Memberships & Design time (s)\\\midrule
+Chapter&173&27.1344\\
+Structure-aware&172&0.0044\\
+Information gain&164&0.0035\\
+LP-guided&172&40.3228\\\bottomrule
+\end{tabular}
+\par\vspace{5mm}\raggedright
+Single local wall-clock run. Graph and compatible-region preprocessing are outside the timers. LP time includes baseline construction.\\[3mm]
+Complete compatibility is especially favorable to the structural oracle. These timings support no portable speedup factor or arbitrary-graph runtime claim.
+\end{frame}
+
+\begin{frame}{Backup: references}
+\footnotesize
+\begin{enumerate}
+\item Skums et al. \emph{Pooling Strategy for Massive Viral Sequencing}. Chapter 3. \href{https://doi.org/10.1002/9781119272182.ch3}{doi:10.1002/9781119272182.ch3}. Related article: \href{https://doi.org/10.1093/bioinformatics/btu726}{doi:10.1093/bioinformatics/btu726}.
+\item Caianiello and Sabetta. \emph{Entropy-based Improved Approximation for Test Cover}. TRCS 001/2013. \href{https://people.disim.univaq.it/~pasquale.caianiello/TR/EntropyTestCover.pdf}{Technical report}.
+\item Luebbecke and Desrosiers (2005). \emph{Selected Topics in Column Generation}. \href{https://doi.org/10.1287/opre.1050.0234}{doi:10.1287/opre.1050.0234}.
+\item Blaesius and Rutter (2015). \emph{Simultaneous PQ-Ordering with Applications to Constrained Embedding Problems}. Interval-graph clique structure. \href{https://doi.org/10.1145/2738054}{doi:10.1145/2738054}.
+\item Caraballo Cortes. Public HCV sequence deposit. \href{https://doi.org/10.5281/zenodo.3266795}{doi:10.5281/zenodo.3266795}. Janiak et al. (2019), \href{https://doi.org/10.1038/s41598-019-49258-y}{doi:10.1038/s41598-019-49258-y}.
+\end{enumerate}
+\end{frame}
+\end{document}
